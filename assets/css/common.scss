@@ -201,8 +201,9 @@ header {
                 stroke: currentColor;
                 stroke-linecap: round;
                 stroke-linejoin: round;
-                stroke-dasharray: 100;
-                stroke-dashoffset: 100;
+                // 선 길이(--len)를 직접 지정 (Safari는 rect의 pathLength를 무시함)
+                stroke-dasharray: var(--len);
+                stroke-dashoffset: var(--len);
                 animation: logo-draw 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
                 transform-box: fill-box;
                 transform-origin: center;
@@ -210,12 +211,16 @@ header {
             }
 
             &__box {
+                --len: 134; // 38x38, rx 11 둘레
+                --len-neg: -134;
                 stroke-width: 1;
                 opacity: 0.45;
             }
 
             &__bracket,
             &__slash {
+                --len: 20;
+                --len-neg: -20;
                 stroke-width: 2.4;
             }
 
@@ -664,13 +669,33 @@ footer {
 // 그리기(0~20%) → 유지 → 같은 방향으로 지우기(78~92%) → 잠깐 비움
 @keyframes logo-draw {
     0% {
-        stroke-dashoffset: 100;
+        stroke-dashoffset: var(--len);
     }
     20%, 78% {
         stroke-dashoffset: 0;
     }
     92%, 100% {
-        stroke-dashoffset: -100;
+        stroke-dashoffset: var(--len-neg);
+    }
+}
+
+// 모바일: 한 번 그린 뒤 로고가 계속 보이도록 유지
+@keyframes logo-draw-once {
+    from {
+        stroke-dashoffset: var(--len);
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media all and (max-width: 768px) {
+    header .inner .logo-mark__line {
+        // 단축 속성을 쓰면 획별 animation-delay가 초기화되므로 개별 속성으로 지정
+        animation-name: logo-draw-once;
+        animation-duration: 1.2s;
+        animation-iteration-count: 1;
+        animation-fill-mode: both;
     }
 }
 

@@ -451,10 +451,15 @@ title: Home
                     if (msnry) {
                         // 다음 페이지 불러오는 시점을 그리드 전체 높이(가장 긴 열)가 아니라
                         // 가장 짧은 열의 끝 기준으로 계산 → 긴 이미지가 있어도 빈 열이 보이기 전에 미리 불러옴
+                        // 위치는 매번 실제 화면 기준으로 계산 (처음 잰 값을 쓰면 위쪽 영역 높이가 늦게 바뀌는
+                        // 모바일에서 어긋나서 끝까지 내려가도 불러오지 않을 수 있음)
                         infScroll.getBottomDistance = function () {
-                            const distance = InfiniteScroll.prototype.getBottomDistance.call(this);
-                            if (!msnry.colYs || !msnry.colYs.length) return distance;
-                            return distance - (this.element.clientHeight - Math.min.apply(null, msnry.colYs));
+                            const rect = this.element.getBoundingClientRect();
+                            const hasCols = msnry.colYs && msnry.colYs.length && msnry.items.length;
+                            const contentBottom = hasCols
+                                ? rect.top + Math.min.apply(null, msnry.colYs)
+                                : rect.bottom;
+                            return contentBottom - window.innerHeight;
                         };
                     }
 

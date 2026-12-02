@@ -3,10 +3,10 @@
     <a href="/" class="logo-mark" aria-label="Lee Ji Hyeong">
       <span class="logo-mark__frame">
         <svg class="logo-mark__svg" viewBox="0 0 40 40" aria-hidden="true">
-          <rect class="logo-mark__line logo-mark__box" x="1" y="1" width="38" height="38" rx="11" pathLength="100"></rect>
-          <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--left" d="M15 13 L8 20 L15 27" pathLength="100"></path>
-          <path class="logo-mark__line logo-mark__slash" d="M23 11 L17 29" pathLength="100"></path>
-          <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--right" d="M25 13 L32 20 L25 27" pathLength="100"></path>
+          <rect class="logo-mark__line logo-mark__box" x="1" y="1" width="38" height="38" rx="11"></rect>
+          <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--left" d="M15 13 L8 20 L15 27"></path>
+          <path class="logo-mark__line logo-mark__slash" d="M23 11 L17 29"></path>
+          <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--right" d="M25 13 L32 20 L25 27"></path>
         </svg>
       </span>
       <span class="logo-mark__text">
@@ -33,6 +33,7 @@
 <script>
   // 로고 타이핑 모션: </> 가 그려진 뒤 이름을 한 글자씩 입력 → 유지 → 로고가 지워지기 전에 삭제
   // 로고 선 애니메이션(6초 반복)의 마지막 획(오른쪽 괄호) 주기에 맞춰 매번 다시 시작
+  // 모바일(768px 이하)은 로고를 한 번 그리고 이름도 한 번 입력한 뒤 계속 표시
   (function () {
     const nameEl = document.querySelector('.logo-mark__name');
     const lastStroke = document.querySelector('.logo-mark__bracket--right');
@@ -51,6 +52,8 @@
       timers = [];
     }
 
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+
     function runCycle() {
       clearTimers();
       nameEl.classList.add('is-typing');
@@ -60,6 +63,14 @@
         timers.push(setTimeout(function () {
           nameEl.textContent = fullText.slice(0, i);
         }, TYPE_DELAY + i * TYPE_SPEED));
+      }
+
+      // 모바일: 한 번만 입력하고 이름을 계속 표시 (커서도 입력이 끝나면 숨김)
+      if (mobileQuery.matches) {
+        timers.push(setTimeout(function () {
+          nameEl.classList.remove('is-typing');
+        }, TYPE_DELAY + fullText.length * TYPE_SPEED + 1200));
+        return;
       }
 
       for (let i = 1; i <= fullText.length; i++) {
