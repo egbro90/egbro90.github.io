@@ -427,7 +427,7 @@
         <ul class="portfolio-list grid">
             
             <li class="grid-item">
-                <h3><a href="/2024/10/18/%EC%9E%90%EC%97%B0%EC%A3%BC%EC%9D%98-%EC%84%B1%ED%98%95%EC%99%B8%EA%B3%BC.html">자연주의 성형외과</a></h3>
+                <h3><a href="/2024/10/18/%EC%9A%B0%EC%A3%BC%EC%A2%85%ED%95%A9%EA%B1%B4%EC%84%A4.html">우주종합건설</a></h3>
                 <p class="date" style="display:none;">
                     <span class="date">2024.10.18</span>
                 </p>
@@ -436,52 +436,52 @@
                 
                 <div class="content main">
                     <div class="text-area">
-    <a href="https://naturalface.co.kr/intro/index.php" target="_blank">[자연주의 성형외과 바로가기]</a>
+    <a href="http://www.wooju11.co.kr/" target="_blank">[우주종합건설 바로가기]</a>
     <p class="info">
         -
     </p>
 </div>
-<p><img src="http://localhost:4000/assets/images/자연주의.png" alt="자연주의 성형외과" /></p>
+<p><img src="http://localhost:4001/assets/images/우주종합건설.jpg" alt="우주종합건설" /></p>
 
                 </div>
             </li>
             
             <li class="grid-item">
-                <h3><a href="/2024/10/18/%ED%95%9C%EB%81%BC%EB%A7%88%EC%BC%93-%EC%8A%A4%ED%82%A8.html">한끼마켓 스킨</a></h3>
+                <h3><a href="/2024/10/18/%EC%A7%80%EC%98%A4%EC%A0%9C%EB%8B%88-%EC%BB%A8%EC%84%A4%ED%84%B4%ED%8A%B8.html">지오제니 컨설턴트</a></h3>
                 <p class="date" style="display:none;">
                     <span class="date">2024.10.18</span>
                 </p>
                 
-                <div class="tag">Godo, PHP, Interactive motion, Javascript</div>
+                <div class="tag">PHP, Javascript</div>
                 
                 <div class="content main">
                     <div class="text-area">
-    <a href="http://sampleimarketing234.godomall.com/" target="_blank">[고도몰 한끼마켓 스킨 바로가기]</a>
+    <a href="http://www.geogeny.co.kr/" target="_blank">[지오제니 컨설턴트 바로가기]</a>
     <p class="info">
-        고도몰을 이용한 한끼마켓 스킨입니다.
+        -
     </p>
 </div>
-<p><img src="http://localhost:4000/assets/images/한끼마켓.png" alt="고도몰 한끼마켓 스킨" /></p>
+<p><img src="http://localhost:4001/assets/images/지오제니 컨설턴트.jpg" alt="지오제니 컨설턴트" /></p>
 
                 </div>
             </li>
             
             <li class="grid-item">
-                <h3><a href="/2024/10/18/%EA%B5%AC%EB%AF%B8%EB%B2%A0%EC%96%B4-%EC%8A%A4%ED%82%A8.html">구미베어 스킨</a></h3>
+                <h3><a href="/2024/10/18/PSMP.html">PSMP</a></h3>
                 <p class="date" style="display:none;">
                     <span class="date">2024.10.18</span>
                 </p>
                 
-                <div class="tag">Godo, PHP, Interactive motion, Javascript</div>
+                <div class="tag">PHP, Javascript</div>
                 
                 <div class="content main">
                     <div class="text-area">
-    <a href="http://sampleimarketing228.godomall.com/" target="_blank">[고도몰 구미베어 스킨 바로가기]</a>
+    <a href="https://psmp.co.kr/" target="_blank">[PSMP 바로가기]</a>
     <p class="info">
-        
+        -
     </p>
 </div>
-<p><img src="http://localhost:4000/assets/images/구미베어.png" alt="고도몰 구미베어 스킨" /></p>
+<p><img src="http://localhost:4001/assets/images/PSMP.jpg" alt="PSMP" /></p>
 
                 </div>
             </li>
@@ -502,6 +502,8 @@
 
     
     <div class="pager">
+        
+        <a href="/page4/" class="next">Next &raquo;</a>
         
     </div>
     
@@ -533,31 +535,35 @@
                     itemSelector: 'none',
                     columnWidth: '.grid-item',
                     percentPosition: true,
-                    horizontalOrder: true,
+                    // horizontalOrder 미사용: 카드마다 세 열 중 높이가 가장 짧은 열에 배치
                     gutter: getMasonryGutter(),
-                    // 카드 등장 효과: 아래에서 살짝 떠오르며 페이드인, 카드마다 시차
-                    hiddenStyle: { opacity: 0, transform: 'translateY(40px)' },
-                    visibleStyle: { opacity: 1, transform: 'translateY(0)' },
-                    transitionDuration: '0.7s',
-                    stagger: 120,
+                    // 배치는 즉시, 등장 효과는 아래 revealObserver가 화면에 들어올 때 처리
+                    transitionDuration: 0,
                 });
 
-                // 글을 모두 불러온 뒤 마지막 줄이 다 차지 않으면 그 줄의 카드는 높이가 가장 짧은 열에 배치
-                // (중간 페이지에서는 적용하지 않아야 다음 페이지가 붙을 때 기존 카드가 움직이지 않음)
-                const TOTAL_POSTS = 9;
-                const baseHorizontalColPosition = msnry._getHorizontalColPosition;
-                msnry._getHorizontalColPosition = function (colSpan, item) {
-                    const position = baseHorizontalColPosition.call(this, colSpan, item);
-                    const total = this.items.length;
-                    const remainder = total % this.cols;
-                    const lastRowStart = total - remainder;
-                    const index = this.items.indexOf(item);
+                // 카드가 화면에 들어올 때 등장 효과 실행 (미리 불러와도 모션이 보이도록)
+                grid.classList.add('reveal-on');
+                const revealObserver = new IntersectionObserver(function (entries) {
+                    entries
+                        .filter(function (entry) { return entry.isIntersecting; })
+                        .sort(function (a, b) {
+                            return a.boundingClientRect.top - b.boundingClientRect.top
+                                || a.boundingClientRect.left - b.boundingClientRect.left;
+                        })
+                        .forEach(function (entry, i) {
+                            entry.target.style.setProperty('--reveal-delay', (i * 120) + 'ms');
+                            entry.target.classList.add('is-revealed');
+                            revealObserver.unobserve(entry.target);
+                        });
+                }, { rootMargin: '0px 0px -8% 0px' });
 
-                    if (total >= TOTAL_POSTS && remainder && index >= lastRowStart) {
-                        return this._getTopColPosition(colSpan);
-                    }
-                    return position;
-                };
+                msnry.on('layoutComplete', function (items) {
+                    items.forEach(function (item) {
+                        if (!item.element.classList.contains('is-revealed')) {
+                            revealObserver.observe(item.element);
+                        }
+                    });
+                });
 
                 imagesLoaded(grid, function () {
                     grid.classList.remove('are-images-unloaded');
@@ -589,7 +595,7 @@
                     status: '.page-load-status',
                     hideNav: '#portfolio .pager',
                     history: false,
-                    scrollThreshold: isMobilePortfolio() ? 250 : 400,
+                    scrollThreshold: isMobilePortfolio() ? 250 : 600,
                 };
 
                 if (msnry) {
@@ -597,6 +603,21 @@
                 }
 
                 const infScroll = new InfiniteScroll(portfolioList, scrollOptions);
+
+                if (msnry) {
+                    // 다음 페이지 불러오는 시점을 그리드 전체 높이(가장 긴 열)가 아니라
+                    // 가장 짧은 열의 끝 기준으로 계산 → 긴 이미지가 있어도 빈 열이 보이기 전에 미리 불러옴
+                    infScroll.getBottomDistance = function () {
+                        const distance = InfiniteScroll.prototype.getBottomDistance.call(this);
+                        if (!msnry.colYs || !msnry.colYs.length) return distance;
+                        return distance - (this.element.clientHeight - Math.min.apply(null, msnry.colYs));
+                    };
+
+                    // 카드 배치가 끝나면 스크롤하지 않아도 다시 확인해서 연속으로 미리 불러옴
+                    msnry.on('layoutComplete', function () {
+                        infScroll.onPageScroll();
+                    });
+                }
 
                 if (isMobilePortfolio()) {
                     infScroll.on('append', function () {

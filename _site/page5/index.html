@@ -1,0 +1,636 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <!-- 스타일시트 -->
+    <script src="https://kit.fontawesome.com/6eaf0048b8.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/assets/css/font.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/common.css">
+
+    <!-- 라이브러리 -->
+    <script type="text/javascript" src="//code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="/assets/js/jquery.easing.min.js"></script>
+    <script src="/assets/js/masonry.pkgd.min.js"></script>
+    <script src="/assets/js/simple-jekyll-search.js"></script>
+    <script src="/assets/js/infinite-scroll.js"></script>
+  </head>
+  <body>
+    <div id="wrapper">
+      <header>
+  <div class="inner">
+    <a href="/" class="logo-mark" aria-label="Lee Ji Hyeong">
+      <span class="logo-mark__frame">
+        <span class="logo-mark__ring logo-mark__ring--outer"></span>
+        <span class="logo-mark__ring logo-mark__ring--inner"></span>
+        <span class="logo-mark__carousel">
+          <span class="logo-mark__letter">L</span>
+          <span class="logo-mark__letter">J</span>
+          <span class="logo-mark__letter">H</span>
+        </span>
+      </span>
+      <span class="logo-mark__text">
+        <span class="logo-mark__name">Lee Ji Hyeong</span>
+        <span class="logo-mark__role">Portfolio</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <div class="search-button">
+        <button type="button" aria-label="검색">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+      <div class="theme" id="toggleTheme">
+        <button type="button" aria-label="테마 변경">
+          <i class="fa-solid fa-sun"></i>
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+<script>
+  document.getElementById("toggleTheme").addEventListener("click", () => {
+    const wrapper = document.getElementById("wrapper");
+
+    if (wrapper.classList.contains("dark")) {
+        wrapper.classList.remove("dark");
+        localStorage.setItem("darkTheme", "false");
+    } else {
+        wrapper.classList.add("dark");
+        localStorage.setItem("darkTheme", "true");
+    }
+  });
+
+  const storedTheme = localStorage.getItem("darkTheme");
+  if (storedTheme !== null) {
+      if (storedTheme === "true") {
+        wrapper.classList.add("dark");
+      }
+  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      wrapper.classList.add("dark");
+  }
+</script>
+
+<div class="search-area">
+  <div class="close-button">
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+  <div class="inner">
+    <div class="search-box">
+      <input id="search-input"
+        type="text"
+        spellcheck="false"
+        placeholder="검색어를 입력하세요."
+      >
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <ul id="search-results"></ul>
+  </div>
+</div>
+<script>
+  document.querySelector('.search-button').addEventListener('click', function(){
+    $('.search-area').animate({top: "0"}, 1000, 'easeOutBounce');
+  });
+
+  document.querySelector('.close-button').addEventListener('click', function(){
+    $('.search-area').animate({top: "105%"}, 1000, 'easeInOutBack');
+  });
+
+  window.simpleJekyllSearch = new SimpleJekyllSearch({
+    searchInput: document.getElementById('search-input'),
+    resultsContainer: document.getElementById('search-results'),
+    json: '/assets/json/search.json',
+    searchResultTemplate: `
+      <li class="result-list">
+        <dl>
+          <dt>
+            <a href="{url}">{title}</a>
+          </dt>
+          <dd>
+            {tags}
+          </dd>
+        </dl>
+      </li>
+    `,
+    noResultsText: `
+      <li class="no-result">No results found</li>
+    `,
+    limit: 300,
+  });
+
+  window.onload = function() {
+    window.simpleJekyllSearch.search(document.getElementById('search-input').value);
+  };
+</script>
+
+      <section id="about" class="about">
+    <h2>경력</h2>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <div class="sect3">
+        <div class="in">
+            <div class="sect_wrap">
+                <div class="left">WHAT</div>
+                <div class="center_box">
+                    <div aria-hidden="true" class="home-clients__hidden-list" style="display:none;">
+                        <div class="home-clients__label ttu">
+                            <p>1. 비젠소프트</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>2 디자인위브</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>3 더존비즈온</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>4. 비젠소프트</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>5. 디자인위브</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>6. 더존비즈온</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>7. 비젠소프트</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>8. 더존비즈온</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                    </div>
+                    <div class="center_box__fade center_box__fade--top" aria-hidden="true"></div>
+                    <div class="center_box__fade center_box__fade--bottom" aria-hidden="true"></div>
+                </div>
+                <div class="right">EXPERIENCE</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        function setMobileNormalizeScroll(enabled) {
+            if (!window.matchMedia("(max-width: 768px)").matches) return;
+            ScrollTrigger.normalizeScroll(!!enabled);
+        }
+
+        function arrangeElements(list, total, baseRadius) {
+            const angleStep = 360 / total;
+
+            for (let i = 0; i < total; i++) {
+                const element = list[i];
+                const theta = i * angleStep;
+
+                const x = 0;
+                const y = baseRadius * Math.sin(toRadians(theta));
+                const z = baseRadius * Math.cos(toRadians(theta));
+                const rotation = -theta;
+
+                element.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) rotateX(${rotation}deg)`;
+            }
+        }
+
+        function angleDiff(a, b) {
+            let diff = Math.abs(a - b) % 360;
+            return diff > 180 ? 360 - diff : diff;
+        }
+
+        function resetToFirstItem() {
+            gsap.set(".center", { rotationX: 0 });
+            updateActiveItem(0);
+        }
+
+        function releaseAboutSection() {
+            gsap.set(".sect3", { clearProps: "borderRadius" });
+        }
+
+        function normalizeRotation(value) {
+            return ((value % 360) + 360) % 360;
+        }
+
+        function syncCarouselState(scrollTrigger) {
+            const st = scrollTrigger || (tl1 && tl1.scrollTrigger);
+            if (!st) return;
+
+            if (!st.isActive) {
+                if (st.progress <= 0.01) resetToFirstItem();
+                return;
+            }
+            if (st.progress <= 0.02 && st.direction < 0) {
+                resetToFirstItem();
+                return;
+            }
+            updateActiveItem(st.progress * 360);
+        }
+
+        function updateActiveItem(rotateXValue) {
+            const items = Array.from(ul.children);
+            const total = items.length;
+            if (!total) return;
+
+            const angleStep = 360 / total;
+            const normalizedRotation = normalizeRotation(rotateXValue);
+            let activeIndex = 0;
+            let bestDistance = Infinity;
+
+            for (let i = 0; i < total; i++) {
+                const distance = angleDiff(i * angleStep, normalizedRotation);
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    activeIndex = i;
+                }
+            }
+
+            items.forEach((item, i) => {
+                const distance = angleDiff(i * angleStep, normalizedRotation);
+                const isActive = i === activeIndex;
+
+                let relativeAngle = i * angleStep - normalizedRotation;
+                relativeAngle = ((relativeAngle + 540) % 360) - 180;
+                const depthFactor = Math.cos(toRadians(relativeAngle));
+
+                let opacity;
+                if (isActive) {
+                    opacity = 1;
+                } else if (depthFactor > 0) {
+                    opacity = 0.3 + 0.55 * depthFactor;
+                } else {
+                    opacity = 0.1 + 0.16 * (1 + depthFactor);
+                }
+
+                let blur = 0;
+                if (!isActive) {
+                    blur = Math.min(distance / 20, 2.5);
+                    if (depthFactor < 0) {
+                        blur = Math.min(blur + Math.abs(depthFactor) * 2.2, 4);
+                    }
+                }
+
+                item.classList.toggle('active', isActive);
+                item.style.opacity = opacity.toFixed(2);
+                item.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : 'none';
+            });
+        }
+
+        function toRadians(degrees) {
+            return degrees * (Math.PI / 180);
+        }
+
+        let hiddenList = Array.from(document.querySelectorAll(".home-clients__hidden-list .home-clients__label"));
+
+        let ul = document.createElement("ul");
+        ul.id = "result";
+        ul.className = "center";
+        ul.style = "translate: none;rotate: none;scale: none;transform: translate3d(0px, 0px, 0px) rotateX(0deg);transform-origin: 50% 50%;"
+
+        function setInitialFocus() {
+            resetToFirstItem();
+        }
+
+        var tl1;
+
+        var centerBox = document.querySelector(".center_box");
+        centerBox.appendChild(ul);
+
+        hiddenList.forEach((div, i) => {
+            var indexPlus1 = i + 1
+
+            let li = document.createElement("li");
+            li.classList.add("home-clients__item", "home-clients__label", "ttu", "list" + indexPlus1);
+            li.style = "translate: none; rotate: none; scale: none; transform-origin: 50% 50%;";
+            li.innerHTML = div.innerHTML;
+
+            ul.appendChild(li);
+        });
+
+        function getCarouselRadius() {
+            const width = window.innerWidth;
+            if (width <= 480) return 78;
+            if (width <= 768) return 102;
+            if (width <= 1024) return 220;
+            return 340;
+        }
+
+        function onWindowResize() {
+            const baseRadius = getCarouselRadius();
+            const total = hiddenList.length;
+
+            arrangeElements(Array.from(ul.children), total, baseRadius);
+            syncCarouselState();
+        }
+
+        window.addEventListener('load', function () {
+            onWindowResize();
+            setInitialFocus();
+            ScrollTrigger.refresh();
+            syncCarouselState();
+        });
+        window.addEventListener('resize', function () {
+            onWindowResize();
+            ScrollTrigger.refresh();
+            syncCarouselState();
+        });
+
+        document.querySelector('.logo-mark')?.addEventListener('click', function () {
+            requestAnimationFrame(function () {
+                setTimeout(resetToFirstItem, 50);
+            });
+        });
+
+        function createAboutScrollTimeline() {
+            const sect3El = document.querySelector(".sect3");
+
+            return gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".sect3",
+                    pin: true,
+                    pinSpacing: true,
+                    pinType: "fixed",
+                    scrub: true,
+                    fastScrollEnd: true,
+                    start: "top top",
+                    end: "+=131%",
+                    ease: "none",
+                    markers: false,
+                    invalidateOnRefresh: true,
+                    onToggle: function (self) {
+                        sect3El.classList.toggle("is-active", self.isActive);
+                        setMobileNormalizeScroll(self.isActive);
+                    },
+                    onUpdate: function (self) {
+                        syncCarouselState(self);
+                    },
+                    onScrubComplete: function (self) {
+                        syncCarouselState(self);
+                    },
+                    onLeaveBack: function () {
+                        setMobileNormalizeScroll(false);
+                        releaseAboutSection();
+                        resetToFirstItem();
+                    },
+                    onLeave: function () {
+                        setMobileNormalizeScroll(false);
+                        releaseAboutSection();
+                        gsap.set(".center", { rotationX: 0 });
+                        updateActiveItem(0);
+                        requestAnimationFrame(function () {
+                            ScrollTrigger.refresh();
+                        });
+                    },
+                    onEnterBack: function (self) {
+                        syncCarouselState(self);
+                    },
+                }
+            })
+            .fromTo(".center",
+                { rotationX: 0 },
+                { rotationX: 360, ease: "none", duration: 1 }
+            );
+        }
+
+        ScrollTrigger.matchMedia({
+            "(max-width: 768px)": function () {
+                tl1 = createAboutScrollTimeline();
+                return function () {
+                    setMobileNormalizeScroll(false);
+                };
+            },
+            "(min-width: 769px)": function () {
+                tl1 = createAboutScrollTimeline();
+            }
+        });
+
+        setInitialFocus();
+
+        ScrollTrigger.addEventListener("refresh", syncCarouselState);
+    </script>
+</section>
+
+<section id="portfolio">
+    <h2>포트폴리오</h2>
+    <div class="portfolio-area">
+        <ul class="portfolio-list grid">
+            
+            <li class="grid-item">
+                <h3><a href="/2024/10/18/%EB%A6%BD%ED%95%98%EC%9D%B4%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC.html">립하이 주식회사</a></h3>
+                <p class="date" style="display:none;">
+                    <span class="date">2024.10.18</span>
+                </p>
+                
+                <div class="tag">PHP, Javascript</div>
+                
+                <div class="content main">
+                    <div class="text-area">
+    <a href="http://www.leaphighinc.com/" target="_blank">[립하이 주식회사 바로가기]</a>
+    <p class="info">
+        -
+    </p>
+</div>
+<p><img src="http://localhost:4001/assets/images/립하이주식회사.jpg" alt="립하이 주식회사" /></p>
+
+                </div>
+            </li>
+            
+            <li class="grid-item">
+                <h3><a href="/2024/10/18/%EB%A1%9C%ED%84%B0%EC%8A%A4%EC%A0%95%EB%B3%B4%EA%B8%B0%EC%88%A0.html">로터스정보기술</a></h3>
+                <p class="date" style="display:none;">
+                    <span class="date">2024.10.18</span>
+                </p>
+                
+                <div class="tag">PHP, Javascript</div>
+                
+                <div class="content main">
+                    <div class="text-area">
+    <a href="https://www.lotustech.co.kr/" target="_blank">[로터스정보기술 바로가기]</a>
+    <p class="info">
+        -
+    </p>
+</div>
+<p><img src="http://localhost:4001/assets/images/로터스정보기술.jpg" alt="로터스정보기술" /></p>
+
+                </div>
+            </li>
+            
+            <li class="grid-item">
+                <h3><a href="/2024/10/18/%EB%9D%BC%ED%94%BC%ED%94%8C%EC%BD%94%EB%A6%AC%EC%95%84.html">라피플코리아</a></h3>
+                <p class="date" style="display:none;">
+                    <span class="date">2024.10.18</span>
+                </p>
+                
+                <div class="tag">PHP, Javascript</div>
+                
+                <div class="content main">
+                    <div class="text-area">
+    <a href="http://www.lapeoplekorea.com/" target="_blank">[라피플코리아 바로가기]</a>
+    <p class="info">
+        -
+    </p>
+</div>
+<p><img src="http://localhost:4001/assets/images/라피플코리아.jpg" alt="라피플코리아" /></p>
+
+                </div>
+            </li>
+            
+        </ul>
+    </div>
+
+    <div class="page-load-status">
+        <div class="loader-ellips infinite-scroll-request">
+            <span class="loader-ellips__dot"></span>
+            <span class="loader-ellips__dot"></span>
+            <span class="loader-ellips__dot"></span>
+            <span class="loader-ellips__dot"></span>
+        </div>
+        <p class="infinite-scroll-last">마지막 페이지입니다.</p>
+        <p class="infinite-scroll-error">더 이상 불러올 수 없습니다.</p>
+    </div>
+
+    
+    <div class="pager">
+        
+        <a href="/page6/" class="next">Next &raquo;</a>
+        
+    </div>
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const grid = document.querySelector('#portfolio .grid');
+            if (!grid) return;
+
+            const MOBILE_BREAKPOINT = 768;
+
+            function isMobilePortfolio() {
+                return window.innerWidth <= MOBILE_BREAKPOINT;
+            }
+
+            function getMasonryGutter() {
+                const width = window.innerWidth;
+                if (width <= MOBILE_BREAKPOINT) return 0;
+                if (width <= 1024) return 30;
+                return 50;
+            }
+
+            let msnry = null;
+
+            if (isMobilePortfolio()) {
+                grid.classList.remove('are-images-unloaded');
+            } else {
+                msnry = new Masonry(grid, {
+                    itemSelector: 'none',
+                    columnWidth: '.grid-item',
+                    percentPosition: true,
+                    // horizontalOrder 미사용: 카드마다 세 열 중 높이가 가장 짧은 열에 배치
+                    gutter: getMasonryGutter(),
+                    // 배치는 즉시, 등장 효과는 아래 revealObserver가 화면에 들어올 때 처리
+                    transitionDuration: 0,
+                });
+
+                // 카드가 화면에 들어올 때 등장 효과 실행 (미리 불러와도 모션이 보이도록)
+                grid.classList.add('reveal-on');
+                const revealObserver = new IntersectionObserver(function (entries) {
+                    entries
+                        .filter(function (entry) { return entry.isIntersecting; })
+                        .sort(function (a, b) {
+                            return a.boundingClientRect.top - b.boundingClientRect.top
+                                || a.boundingClientRect.left - b.boundingClientRect.left;
+                        })
+                        .forEach(function (entry, i) {
+                            entry.target.style.setProperty('--reveal-delay', (i * 120) + 'ms');
+                            entry.target.classList.add('is-revealed');
+                            revealObserver.unobserve(entry.target);
+                        });
+                }, { rootMargin: '0px 0px -8% 0px' });
+
+                msnry.on('layoutComplete', function (items) {
+                    items.forEach(function (item) {
+                        if (!item.element.classList.contains('is-revealed')) {
+                            revealObserver.observe(item.element);
+                        }
+                    });
+                });
+
+                imagesLoaded(grid, function () {
+                    grid.classList.remove('are-images-unloaded');
+                    msnry.options.itemSelector = '.grid-item';
+                    msnry.appended(grid.querySelectorAll('.grid-item'));
+                    msnry.layout();
+                });
+            }
+
+            function layoutMasonry() {
+                if (!msnry) return;
+                msnry.options.gutter = getMasonryGutter();
+                msnry.layout();
+            }
+
+            let resizeTimer;
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(layoutMasonry, 150);
+            });
+
+            const portfolioList = document.querySelector('#portfolio .portfolio-list');
+            const nextLink = document.querySelector('#portfolio .pager .next');
+
+            if (portfolioList && nextLink) {
+                const scrollOptions = {
+                    path: '#portfolio .pager .next',
+                    append: '.grid-item',
+                    status: '.page-load-status',
+                    hideNav: '#portfolio .pager',
+                    history: false,
+                    scrollThreshold: isMobilePortfolio() ? 250 : 600,
+                };
+
+                if (msnry) {
+                    scrollOptions.outlayer = msnry;
+                }
+
+                const infScroll = new InfiniteScroll(portfolioList, scrollOptions);
+
+                if (msnry) {
+                    // 다음 페이지 불러오는 시점을 그리드 전체 높이(가장 긴 열)가 아니라
+                    // 가장 짧은 열의 끝 기준으로 계산 → 긴 이미지가 있어도 빈 열이 보이기 전에 미리 불러옴
+                    infScroll.getBottomDistance = function () {
+                        const distance = InfiniteScroll.prototype.getBottomDistance.call(this);
+                        if (!msnry.colYs || !msnry.colYs.length) return distance;
+                        return distance - (this.element.clientHeight - Math.min.apply(null, msnry.colYs));
+                    };
+
+                    // 카드 배치가 끝나면 스크롤하지 않아도 다시 확인해서 연속으로 미리 불러옴
+                    msnry.on('layoutComplete', function () {
+                        infScroll.onPageScroll();
+                    });
+                }
+
+                if (isMobilePortfolio()) {
+                    infScroll.on('append', function () {
+                        requestAnimationFrame(function () {
+                            ScrollTrigger.refresh();
+                        });
+                    });
+                }
+            }
+        });
+    </script>
+</section>
+
+    </div>
+  </body>
+</html>

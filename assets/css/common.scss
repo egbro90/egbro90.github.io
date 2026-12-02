@@ -481,6 +481,10 @@ footer {
     margin: 0 auto;
     padding: 80px 20px 0;
     .grid {
+        &.reveal-on .grid-item:not(.is-revealed) > * {
+            opacity: 0;
+            transform: translateY(40px);
+        }
         &:after {
             display: block;
             content: "";
@@ -491,8 +495,12 @@ footer {
             height: auto;
             margin-bottom: 40px;
             width: calc(33.333% - 34px);
-            // Masonry 등장/이동 애니메이션 곡선 (빠르게 시작해서 부드럽게 멈춤)
-            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            // 카드 등장 효과: 카드가 화면에 들어올 때 아래에서 떠오르며 페이드인 (JS가 .is-revealed 추가)
+            > * {
+                transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                            transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+                transition-delay: var(--reveal-delay, 0ms);
+            }
             h3 {
                 position: relative;
                 padding-bottom: 10px;

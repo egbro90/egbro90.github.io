@@ -398,6 +398,10 @@ footer .scroll-progressbar .move-top-button {
   margin: 0 auto;
   padding: 80px 20px 0;
 }
+.portfolio-area .grid.reveal-on .grid-item:not(.is-revealed) > * {
+  opacity: 0;
+  transform: translateY(40px);
+}
 .portfolio-area .grid:after {
   display: block;
   content: "";
@@ -408,7 +412,10 @@ footer .scroll-progressbar .move-top-button {
   height: auto;
   margin-bottom: 40px;
   width: calc(33.333% - 34px);
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portfolio-area .grid .grid-item > * {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 .portfolio-area .grid .grid-item h3 {
   position: relative;
