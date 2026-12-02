@@ -166,11 +166,14 @@ header {
             min-width: 0;
 
             &:hover {
-                .logo-mark__carousel {
-                    animation-duration: 2.4s;
+                .logo-mark__bracket--left {
+                    transform: translateX(-2px);
                 }
-                .logo-mark__ring--outer {
-                    animation-duration: 4s;
+                .logo-mark__bracket--right {
+                    transform: translateX(2px);
+                }
+                .logo-mark__slash {
+                    transform: rotate(14deg);
                 }
                 .logo-mark__name {
                     letter-spacing: 0.12em;
@@ -185,53 +188,47 @@ header {
                 perspective: 200px;
             }
 
-            &__ring {
-                position: absolute;
-                border: 1px solid currentColor;
-                border-radius: 50%;
-                box-sizing: border-box;
-                pointer-events: none;
-
-                &--outer {
-                    inset: 0;
-                    animation: logo-ring-spin 10s linear infinite;
-                }
-
-                &--inner {
-                    inset: 6px;
-                    opacity: 0.35;
-                    animation: logo-ring-spin 10s linear infinite reverse;
-                }
+            // 로고 마크: </> 코드 태그가 한 획씩 그려졌다가 지워지며 반복
+            &__svg {
+                display: block;
+                width: 100%;
+                height: 100%;
+                overflow: visible;
             }
 
-            &__carousel {
-                position: absolute;
-                inset: 0;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transform-style: preserve-3d;
-                animation: logo-carousel 5s ease-in-out infinite;
+            &__line {
+                fill: none;
+                stroke: currentColor;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-dasharray: 100;
+                stroke-dashoffset: 100;
+                animation: logo-draw 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+                transform-box: fill-box;
+                transform-origin: center;
+                transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             }
 
-            &__letter {
-                position: absolute;
-                font-family: 'Transducer', sans-serif;
-                font-weight: 900;
-                font-size: 13px;
-                letter-spacing: 0.04em;
-                backface-visibility: hidden;
-                -webkit-backface-visibility: hidden;
+            &__box {
+                stroke-width: 1;
+                opacity: 0.45;
+            }
 
-                &:nth-child(1) {
-                    transform: rotateX(0deg) translateZ(15px);
-                }
-                &:nth-child(2) {
-                    transform: rotateX(120deg) translateZ(15px);
-                }
-                &:nth-child(3) {
-                    transform: rotateX(240deg) translateZ(15px);
-                }
+            &__bracket,
+            &__slash {
+                stroke-width: 2.4;
+            }
+
+            &__bracket--left {
+                animation-delay: 0.25s;
+            }
+
+            &__slash {
+                animation-delay: 0.45s;
+            }
+
+            &__bracket--right {
+                animation-delay: 0.65s;
             }
 
             &__text {
@@ -249,6 +246,18 @@ header {
                 text-transform: uppercase;
                 transition: letter-spacing 0.4s ease;
                 white-space: nowrap;
+
+                // 타이핑 커서 (JS가 글자를 한 자씩 입력/삭제)
+                &.is-typing::after {
+                    content: "";
+                    display: inline-block;
+                    width: 2px;
+                    height: 1.05em;
+                    margin-left: 3px;
+                    vertical-align: -0.12em;
+                    background-color: currentColor;
+                    animation: logo-caret 0.9s steps(1) infinite;
+                }
             }
 
             &__role {
@@ -652,27 +661,32 @@ footer {
 }
 
 
-@keyframes logo-carousel {
-    0%, 16% {
-        transform: rotateX(0deg);
+// 그리기(0~20%) → 유지 → 같은 방향으로 지우기(78~92%) → 잠깐 비움
+@keyframes logo-draw {
+    0% {
+        stroke-dashoffset: 100;
     }
-    33%, 49% {
-        transform: rotateX(-120deg);
+    20%, 78% {
+        stroke-dashoffset: 0;
     }
-    66%, 82% {
-        transform: rotateX(-240deg);
-    }
-    100% {
-        transform: rotateX(-360deg);
+    92%, 100% {
+        stroke-dashoffset: -100;
     }
 }
 
-@keyframes logo-ring-spin {
-    from {
-        transform: rotate(0deg);
+@keyframes logo-caret {
+    0%, 50% {
+        opacity: 1;
     }
-    to {
-        transform: rotate(360deg);
+    50.01%, 100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header .inner .logo-mark__line {
+        animation: none;
+        stroke-dashoffset: 0;
     }
 }
 
@@ -798,10 +812,6 @@ footer {
             &__frame {
                 width: 36px;
                 height: 36px;
-            }
-
-            &__letter {
-                font-size: 11px;
             }
 
             &__name {

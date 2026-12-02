@@ -123,11 +123,14 @@ header .inner .logo-mark {
   line-height: 1;
   min-width: 0;
 }
-header .inner .logo-mark:hover .logo-mark__carousel {
-  animation-duration: 2.4s;
+header .inner .logo-mark:hover .logo-mark__bracket--left {
+  transform: translateX(-2px);
 }
-header .inner .logo-mark:hover .logo-mark__ring--outer {
-  animation-duration: 4s;
+header .inner .logo-mark:hover .logo-mark__bracket--right {
+  transform: translateX(2px);
+}
+header .inner .logo-mark:hover .logo-mark__slash {
+  transform: rotate(14deg);
 }
 header .inner .logo-mark:hover .logo-mark__name {
   letter-spacing: 0.12em;
@@ -139,48 +142,39 @@ header .inner .logo-mark__frame {
   flex-shrink: 0;
   perspective: 200px;
 }
-header .inner .logo-mark__ring {
-  position: absolute;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  box-sizing: border-box;
-  pointer-events: none;
+header .inner .logo-mark__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-header .inner .logo-mark__ring--outer {
-  inset: 0;
-  animation: logo-ring-spin 10s linear infinite;
+header .inner .logo-mark__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: logo-draw 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-header .inner .logo-mark__ring--inner {
-  inset: 6px;
-  opacity: 0.35;
-  animation: logo-ring-spin 10s linear infinite reverse;
+header .inner .logo-mark__box {
+  stroke-width: 1;
+  opacity: 0.45;
 }
-header .inner .logo-mark__carousel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
-  animation: logo-carousel 5s ease-in-out infinite;
+header .inner .logo-mark__bracket, header .inner .logo-mark__slash {
+  stroke-width: 2.4;
 }
-header .inner .logo-mark__letter {
-  position: absolute;
-  font-family: "Transducer", sans-serif;
-  font-weight: 900;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+header .inner .logo-mark__bracket--left {
+  animation-delay: 0.25s;
 }
-header .inner .logo-mark__letter:nth-child(1) {
-  transform: rotateX(0deg) translateZ(15px);
+header .inner .logo-mark__slash {
+  animation-delay: 0.45s;
 }
-header .inner .logo-mark__letter:nth-child(2) {
-  transform: rotateX(120deg) translateZ(15px);
-}
-header .inner .logo-mark__letter:nth-child(3) {
-  transform: rotateX(240deg) translateZ(15px);
+header .inner .logo-mark__bracket--right {
+  animation-delay: 0.65s;
 }
 header .inner .logo-mark__text {
   display: flex;
@@ -196,6 +190,16 @@ header .inner .logo-mark__name {
   text-transform: uppercase;
   transition: letter-spacing 0.4s ease;
   white-space: nowrap;
+}
+header .inner .logo-mark__name.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  animation: logo-caret 0.9s steps(1) infinite;
 }
 header .inner .logo-mark__role {
   font-family: "Hanwha R", sans-serif;
@@ -535,26 +539,29 @@ footer .scroll-progressbar .move-top-button {
   white-space: nowrap;
 }
 
-@keyframes logo-carousel {
-  0%, 16% {
-    transform: rotateX(0deg);
+@keyframes logo-draw {
+  0% {
+    stroke-dashoffset: 100;
   }
-  33%, 49% {
-    transform: rotateX(-120deg);
+  20%, 78% {
+    stroke-dashoffset: 0;
   }
-  66%, 82% {
-    transform: rotateX(-240deg);
-  }
-  100% {
-    transform: rotateX(-360deg);
+  92%, 100% {
+    stroke-dashoffset: -100;
   }
 }
-@keyframes logo-ring-spin {
-  from {
-    transform: rotate(0deg);
+@keyframes logo-caret {
+  0%, 50% {
+    opacity: 1;
   }
-  to {
-    transform: rotate(360deg);
+  50.01%, 100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header .inner .logo-mark__line {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 @media all and (max-width: 1260px) {
@@ -658,9 +665,6 @@ footer .scroll-progressbar .move-top-button {
   header .inner .logo-mark__frame {
     width: 36px;
     height: 36px;
-  }
-  header .inner .logo-mark__letter {
-    font-size: 11px;
   }
   header .inner .logo-mark__name {
     font-size: 11px;
