@@ -1,13 +1,4 @@
-collections:
-  authors:
-    output: true
-
 defaults:
-  - scope:
-      path: ""
-      type: "authors"
-    values:
-      layout: "author"
   - scope:
       path: ""
       type: "posts"
@@ -17,10 +8,6 @@ defaults:
       path: ""
     values:
       layout: "default"
-  - scope:
-      path: "assets/img"
-    values:
-      image: true
 
 # gem install jekyll-pagination
 paginate: 3                 # 페이징 처리 개수
