@@ -54,11 +54,8 @@ title: Home
 
     <script>
         gsap.registerPlugin(ScrollTrigger);
-
-        function setMobileNormalizeScroll(enabled) {
-            if (!window.matchMedia("(max-width: 768px)").matches) return;
-            ScrollTrigger.normalizeScroll(!!enabled);
-        }
+        // 모바일 주소창이 나타나고 사라질 때(높이만 변함) 전체 재계산을 하지 않아 스크롤이 튀지 않게 함
+        ScrollTrigger.config({ ignoreMobileResize: true });
 
         function arrangeElements(list, total, baseRadius) {
             const angleStep = 360 / total;
@@ -211,7 +208,10 @@ title: Home
             ScrollTrigger.refresh();
             syncCarouselState();
         });
+        let lastCarouselWidth = window.innerWidth;
         window.addEventListener('resize', function () {
+            if (window.innerWidth === lastCarouselWidth) return; // 높이만 바뀐 경우(주소창) 무시
+            lastCarouselWidth = window.innerWidth;
             onWindowResize();
             ScrollTrigger.refresh();
             syncCarouselState();
@@ -234,6 +234,7 @@ title: Home
                     pinType: "fixed",
                     scrub: true,
                     fastScrollEnd: true,
+                    anticipatePin: 1,
                     start: "top top",
                     end: "+=131%",
                     ease: "none",
@@ -241,7 +242,6 @@ title: Home
                     invalidateOnRefresh: true,
                     onToggle: function (self) {
                         sect3El.classList.toggle("is-active", self.isActive);
-                        setMobileNormalizeScroll(self.isActive);
                     },
                     onUpdate: function (self) {
                         syncCarouselState(self);
@@ -250,18 +250,13 @@ title: Home
                         syncCarouselState(self);
                     },
                     onLeaveBack: function () {
-                        setMobileNormalizeScroll(false);
                         releaseAboutSection();
                         resetToFirstItem();
                     },
                     onLeave: function () {
-                        setMobileNormalizeScroll(false);
                         releaseAboutSection();
                         gsap.set(".center", { rotationX: 0 });
                         updateActiveItem(0);
-                        requestAnimationFrame(function () {
-                            ScrollTrigger.refresh();
-                        });
                     },
                     onEnterBack: function (self) {
                         syncCarouselState(self);
@@ -277,9 +272,6 @@ title: Home
         ScrollTrigger.matchMedia({
             "(max-width: 768px)": function () {
                 tl1 = createAboutScrollTimeline();
-                return function () {
-                    setMobileNormalizeScroll(false);
-                };
             },
             "(min-width: 769px)": function () {
                 tl1 = createAboutScrollTimeline();
@@ -345,16 +337,15 @@ title: Home
 
             function getMasonryGutter() {
                 const width = window.innerWidth;
-                if (width <= MOBILE_BREAKPOINT) return 0;
+                if (width <= MOBILE_BREAKPOINT) return 12;
                 if (width <= 1024) return 30;
                 return 50;
             }
 
             let msnry = null;
 
-            if (isMobilePortfolio()) {
-                grid.classList.remove('are-images-unloaded');
-            } else {
+            // 데스크톱 3열 / 태블릿·모바일 2열 모두 Masonry로 배치
+            {
                 msnry = new Masonry(grid, {
                     itemSelector: 'none',
                     columnWidth: '.grid-item',
@@ -423,8 +414,12 @@ title: Home
                 msnry.layout();
             }
 
+            // 모바일 주소창이 나타나고 사라질 때(높이만 변함)는 다시 배치하지 않음
             let resizeTimer;
+            let lastGridWidth = window.innerWidth;
             window.addEventListener('resize', function () {
+                if (window.innerWidth === lastGridWidth) return;
+                lastGridWidth = window.innerWidth;
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(layoutMasonry, 150);
             });
@@ -439,7 +434,7 @@ title: Home
                     status: '.page-load-status',
                     hideNav: '#portfolio .pager',
                     history: false,
-                    scrollThreshold: isMobilePortfolio() ? 250 : 600,
+                    scrollThreshold: 600,
                 };
 
                 if (msnry) {
@@ -461,14 +456,6 @@ title: Home
                             if (!msnry.colYs || !msnry.colYs.length) return distance;
                             return distance - (this.element.clientHeight - Math.min.apply(null, msnry.colYs));
                         };
-                    }
-
-                    if (isMobilePortfolio()) {
-                        infScroll.on('append', function () {
-                            requestAnimationFrame(function () {
-                                ScrollTrigger.refresh();
-                            });
-                        });
                     }
 
                     infScroll.on('last', function () {

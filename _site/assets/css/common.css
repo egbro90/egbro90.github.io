@@ -708,23 +708,15 @@ footer .scroll-progressbar .move-top-button {
   .portfolio-area {
     padding: 28px 12px 0;
   }
-  .portfolio-area .grid {
-    height: auto !important;
-  }
   .portfolio-area .grid .grid-item {
-    width: 100%;
-    margin-bottom: 32px;
-    float: none;
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
+    width: calc(50% - 6px);
+    margin-bottom: 24px;
+  }
+  .portfolio-area .grid .grid-item h3 {
+    padding-bottom: 6px;
   }
 }
 @media all and (max-width: 640px) {
-  header .inner .logo-mark__text {
-    display: none;
-  }
   #wrapper {
     padding: 68px 12px 12px;
   }
@@ -763,7 +755,7 @@ footer .scroll-progressbar .move-top-button {
     max-width: 90vw;
   }
   .portfolio-area .grid .grid-item h3 a {
-    font-size: 17px;
+    font-size: 14px;
   }
 }
 

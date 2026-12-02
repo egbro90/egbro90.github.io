@@ -872,27 +872,21 @@ footer {
     .portfolio-area {
         padding: 28px 12px 0;
 
+        // 모바일도 Masonry 2열 (gutter 12px은 JS getMasonryGutter와 맞춤)
         .grid {
-            height: auto !important;
-
             .grid-item {
-                width: 100%;
-                margin-bottom: 32px;
-                float: none;
-                position: relative !important;
-                left: auto !important;
-                top: auto !important;
-                transform: none !important;
+                width: calc(50% - 6px);
+                margin-bottom: 24px;
+
+                h3 {
+                    padding-bottom: 6px;
+                }
             }
         }
     }
 }
 
 @media all and (max-width: 640px) {
-    header .inner .logo-mark__text {
-        display: none;
-    }
-
     #wrapper {
         padding: 68px 12px 12px;
     }
@@ -939,6 +933,6 @@ footer {
     }
 
     .portfolio-area .grid .grid-item h3 a {
-        font-size: 17px;
+        font-size: 14px;
     }
 }
