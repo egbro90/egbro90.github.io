@@ -7,6 +7,9 @@ $font-base: 'Open Sans', 'Noto Sans KR', sans-serif;
 
 // 색상 변수
 $black: #000;
+
+// 다크 모드 배경 (남색)
+$dark-bg: #0b1220;
 $white: #fff;
 $gray: gray;
 
@@ -32,14 +35,14 @@ html {
     &.dark {
         header {
             .inner {
-                background-color: rgba(0, 0, 0, 0.85);
+                background-color: rgba(11, 18, 32, 0.85); // $dark-bg 반투명
 
                 .header-actions button:hover {
                     background-color: rgba(255, 255, 255, 0.06);
                 }
             }
         }
-        background-color: $black;
+        background-color: $dark-bg;
         color: $white;
         * {
             border-color: $white;
@@ -70,11 +73,11 @@ html {
             }
         }
         .search-area {
-            background-color: rgba(0, 0, 0, 0.95);
+            background-color: rgba(11, 18, 32, 0.95); // $dark-bg 반투명
             .inner {
                 .search-box {
                     input {
-                        background-color: $black;
+                        background-color: $dark-bg;
                         color: $white;
                     }
                 }
@@ -82,7 +85,7 @@ html {
                     li {
                         &:first-of-type {
                             &:after {
-                                background-color: $black;
+                                background-color: $dark-bg;
                             }
                         }
                         dl {
@@ -494,7 +497,7 @@ header {
         color: $white;
         &:hover {
             background-color: $white;
-            color: $black;
+            color: $dark-bg;
         }
     }
     .intro-card {
@@ -754,7 +757,7 @@ header {
 
 // 로딩바 다크 모드
 #wrapper.dark .loader-line {
-    background-color: rgba(24, 24, 24, 0.9);
+    background-color: rgba(18, 27, 46, 0.92);
     color: #fff;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }

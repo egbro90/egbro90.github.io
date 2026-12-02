@@ -16,11 +16,11 @@ html {
   overflow: hidden;
 }
 #wrapper.dark {
-  background-color: #000;
+  background-color: #0b1220;
   color: #fff;
 }
 #wrapper.dark header .inner {
-  background-color: rgba(0, 0, 0, 0.85);
+  background-color: rgba(11, 18, 32, 0.85);
 }
 #wrapper.dark header .inner .header-actions button:hover {
   background-color: rgba(255, 255, 255, 0.06);
@@ -48,14 +48,14 @@ html {
   display: block;
 }
 #wrapper.dark .search-area {
-  background-color: rgba(0, 0, 0, 0.95);
+  background-color: rgba(11, 18, 32, 0.95);
 }
 #wrapper.dark .search-area .inner .search-box input {
-  background-color: #000;
+  background-color: #0b1220;
   color: #fff;
 }
 #wrapper.dark .search-area .inner #search-results li:first-of-type:after {
-  background-color: #000;
+  background-color: #0b1220;
 }
 #wrapper.dark .search-area .inner #search-results li dl dt a {
   color: #fff;
@@ -415,7 +415,7 @@ header .inner .header-actions .theme-toggle .fa-sun {
 }
 #wrapper.dark #intro .intro-btn:hover {
   background-color: #fff;
-  color: #000;
+  color: #0b1220;
 }
 #wrapper.dark #intro .intro-card {
   border-color: rgba(255, 255, 255, 0.16);
@@ -639,7 +639,7 @@ header .inner .header-actions .theme-toggle .fa-sun {
   }
 }
 #wrapper.dark .loader-line {
-  background-color: rgba(24, 24, 24, 0.9);
+  background-color: rgba(18, 27, 46, 0.92);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
