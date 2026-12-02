@@ -1,60 +1,12 @@
 ---
 ---
-// 웹폰트 (요즘 브라우저는 모두 woff2를 지원해서 woff2만 사용)
-// Transducer는 굵기마다 실제 화면에 쓰이는 한 종류만 등록
-
-@font-face {
-    font-family: 'Hanwha L';
-    src: url('../fonts/Hanwha_L.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
+// 로고 전용 웹폰트 (본문 Open Sans·Noto Sans KR은 _layouts/default.html에서 구글 폰트로 불러옴)
+// 로고 이름: Transducer 900 / 로고 PORTFOLIO 글자: Hanwha R
 
 @font-face {
     font-family: 'Hanwha R';
     src: url('../fonts/Hanwha_R.woff2') format('woff2');
     font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Hanwha B';
-    src: url('../fonts/Hanwha_B.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Transducer';
-    src: url('../fonts/Transducer-Hairline.woff2') format('woff2');
-    font-weight: 100;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Transducer';
-    src: url('../fonts/Transducer-Extended.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Transducer';
-    src: url('../fonts/Transducer-MediumExtended.woff2') format('woff2');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Transducer';
-    src: url('../fonts/Transducer-BoldExtended.woff2') format('woff2');
-    font-weight: bold;
     font-style: normal;
     font-display: swap;
 }
@@ -68,6 +20,6 @@
 }
 
 body {
-    font-family: 'Transducer', 'HanWha R', sans-serif;
+    font-family: 'Open Sans', 'Noto Sans KR', sans-serif;
     font-size: 18px;
 }

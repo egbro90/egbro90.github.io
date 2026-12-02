@@ -328,7 +328,7 @@ footer .scroll-progressbar .move-top-button {
   animation-delay: 0.82s;
 }
 #intro .intro__eyebrow {
-  font-family: "Transducer", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -350,7 +350,7 @@ footer .scroll-progressbar .move-top-button {
 #intro .intro__lead {
   max-width: 760px;
   margin-top: 28px;
-  font-family: "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: clamp(16px, 1.6vw, 19px);
   line-height: 1.75;
 }
@@ -364,7 +364,7 @@ footer .scroll-progressbar .move-top-button {
   padding: 7px 14px;
   border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 999px;
-  font-family: "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 13px;
 }
 #intro .intro__links {
@@ -381,7 +381,7 @@ footer .scroll-progressbar .move-top-button {
   border: 1px solid #000;
   border-radius: 10px;
   color: #000;
-  font-family: "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 14px;
   transition: background-color 0.25s, color 0.25s;
 }
@@ -415,7 +415,7 @@ footer .scroll-progressbar .move-top-button {
   padding: 4px 10px;
   border: 1px solid currentColor;
   border-radius: 999px;
-  font-family: "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 12px;
   opacity: 0.7;
 }
@@ -425,7 +425,7 @@ footer .scroll-progressbar .move-top-button {
 #intro .intro-card__list li {
   position: relative;
   padding-left: 16px;
-  font-family: "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -554,7 +554,7 @@ footer .scroll-progressbar .move-top-button {
 .loader-line .loader-line__text {
   display: inline-block;
   margin-top: 14px;
-  font-family: "Transducer", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -587,7 +587,7 @@ footer .scroll-progressbar .move-top-button {
 .page-load-status .infinite-scroll-error {
   margin: 0;
   padding: 48px 0 24px;
-  font-family: "Transducer", "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 13px;
   letter-spacing: 0.08em;
   opacity: 0.5;
@@ -614,7 +614,7 @@ footer .scroll-progressbar .move-top-button {
   padding: 32px 0 40px;
 }
 .site-footer__name {
-  font-family: "Transducer", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.1em;
@@ -622,20 +622,20 @@ footer .scroll-progressbar .move-top-button {
 }
 .site-footer__role {
   margin-top: 6px;
-  font-family: "Transducer", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.55;
 }
 .site-footer__copy {
-  font-family: "Transducer", "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 12px;
   letter-spacing: 0.04em;
 }
 .site-footer__notice {
   margin-top: 6px;
-  font-family: "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 12px;
   opacity: 0.55;
 }
@@ -644,7 +644,7 @@ footer .scroll-progressbar .move-top-button {
   align-items: center;
   gap: 8px;
   color: inherit;
-  font-family: "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 13px;
   opacity: 0.75;
   transition: opacity 0.25s;
@@ -776,7 +776,7 @@ footer .scroll-progressbar .move-top-button {
   backface-visibility: visible;
   font-size: clamp(36px, 7vw, 88px);
   opacity: 0.3;
-  font-family: "Transducer", "Hanwha R", sans-serif;
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   transition: none;
   max-width: 92vw;
   text-align: center;
@@ -849,7 +849,7 @@ footer .scroll-progressbar .move-top-button {
 }
 .portfolio-area .grid .grid-item .tag {
   padding-bottom: 10px;
-  font-family: "Hanwha R";
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
   font-size: 13px;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -908,7 +908,7 @@ footer .scroll-progressbar .move-top-button {
   padding: 0 0 0 14px;
   font-size: 16px;
   outline: none !important;
-  font-family: "Transducer";
+  font-family: "Open Sans", "Noto Sans KR", sans-serif;
 }
 .search-area .inner .search-box input::-ms-clear, .search-area .inner .search-box input::-ms-reveal, .search-area .inner .search-box input::-webkit-search-cancel-button, .search-area .inner .search-box input::-webkit-search-decoration, .search-area .inner .search-box input::-webkit-search-results-button, .search-area .inner .search-box input::-webkit-search-results-decoration {
   display: none !important;
