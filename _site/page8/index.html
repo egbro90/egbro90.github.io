@@ -47,27 +47,27 @@
             <header>
     <div class="inner">
         <a href="/" class="logo-mark" aria-label="Lee Ji Hyeong">
-            <span class="logo-mark__frame">
-                <svg class="logo-mark__svg" viewBox="0 0 40 40" aria-hidden="true">
-                    <rect class="logo-mark__line logo-mark__box" x="1" y="1" width="38" height="38" rx="11"></rect>
-                    <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--left" d="M15 13 L8 20 L15 27"></path>
-                    <path class="logo-mark__line logo-mark__slash" d="M23 11 L17 29"></path>
-                    <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--right" d="M25 13 L32 20 L25 27"></path>
+            <span class="logo-mark-frame">
+                <svg class="logo-mark-svg" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect class="logo-mark-line logo-mark-box" x="1" y="1" width="38" height="38" rx="11"></rect>
+                    <path class="logo-mark-line logo-mark-bracket logo-mark-bracket-left" d="M15 13 L8 20 L15 27"></path>
+                    <path class="logo-mark-line logo-mark-slash" d="M23 11 L17 29"></path>
+                    <path class="logo-mark-line logo-mark-bracket logo-mark-bracket-right" d="M25 13 L32 20 L25 27"></path>
                 </svg>
             </span>
-            <span class="logo-mark__text">
-                <span class="logo-mark__name">Lee Ji Hyeong</span>
-                <span class="logo-mark__role">Portfolio</span>
+            <span class="logo-mark-text">
+                <span class="logo-mark-name">Lee Ji Hyeong</span>
+                <span class="logo-mark-role">Portfolio</span>
             </span>
         </a>
 
         <div class="header-actions">
-            <div class="search-button">
+            <div class="search-open-button">
                 <button type="button" aria-label="검색">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
             </div>
-            <div class="theme" id="toggleTheme">
+            <div class="theme-toggle" id="toggleTheme">
                 <button type="button" aria-label="테마 변경">
                     <i class="fa-solid fa-sun"></i>
                     <i class="fa-solid fa-moon"></i>
@@ -81,8 +81,8 @@
     // 로고 선 애니메이션(6초 반복)의 마지막 획(오른쪽 괄호) 주기에 맞춰 매번 다시 시작
     // 모바일(768px 이하)은 로고를 한 번 그리고 이름도 한 번 입력한 뒤 계속 표시
     (function () {
-        const nameEl = document.querySelector('.logo-mark__name');
-        const lastStroke = document.querySelector('.logo-mark__bracket--right');
+        const nameEl = document.querySelector('.logo-mark-name');
+        const lastStroke = document.querySelector('.logo-mark-bracket-right');
         if (!nameEl || !lastStroke) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -156,7 +156,7 @@
 
 <!-- 검색 레이어 (검색 버튼을 누르면 아래에서 올라옴) -->
 <div class="search-area">
-    <div class="close-button">
+    <div class="search-close-button">
         <i class="fa-solid fa-xmark"></i>
     </div>
     <div class="inner">
@@ -173,11 +173,11 @@
 </div>
 <script>
     // 검색 레이어 열기·닫기 (jQuery easing 모션)
-    document.querySelector('.search-button').addEventListener('click', function () {
+    document.querySelector('.search-open-button').addEventListener('click', function () {
         $('.search-area').animate({ top: "0" }, 1000, 'easeOutBounce');
     });
 
-    document.querySelector('.close-button').addEventListener('click', function () {
+    document.querySelector('.search-close-button').addEventListener('click', function () {
         $('.search-area').animate({ top: "105%" }, 1000, 'easeInOutBack');
     });
 
@@ -210,15 +210,15 @@
 </script>
 
             <section id="intro" class="intro" aria-labelledby="intro-name">
-    <div class="intro__head">
-        <p class="intro__eyebrow">Web Publisher · UI Developer</p>
-        <h1 class="intro__name" id="intro-name">이지형</h1>
-        <p class="intro__period">2014.11 ~ 현재 <span>· 경력 10년</span></p>
-        <p class="intro__lead">
+    <div class="intro-head">
+        <p class="intro-eyebrow">Web Publisher · UI Developer</p>
+        <h1 class="intro-name" id="intro-name">이지형</h1>
+        <p class="intro-period">2014.11 ~ 현재 <span>· 경력 10년</span></p>
+        <p class="intro-lead">
             웹 표준과 접근성을 바탕으로 반응형 UI를 설계하고 구현하는 웹퍼블리셔입니다.<br>
             에이전시 구축과 쇼핑몰 퍼블리싱, 리액트 기반 공통 UI 개발, 대기업 홈페이지 운영까지 다양한 환경에서 웹의 완성도를 높여 왔습니다.
         </p>
-        <ul class="intro__chips">
+        <ul class="intro-chips">
             <li>웹 표준</li>
             <li>웹 접근성</li>
             <li>반응형 웹</li>
@@ -228,19 +228,19 @@
             <li>쇼핑몰 퍼블리싱</li>
             <li>홈페이지 운영(SM)</li>
         </ul>
-        <div class="intro__links">
-            <a class="intro__btn" href="/assets/file/%EC%9D%B4%EC%A7%80%ED%98%95%20%EC%9D%B4%EB%A0%A5%EC%84%9C.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>이력서 (PDF)</a>
-            <a class="intro__btn" href="/assets/file/%EC%9D%B4%EC%A7%80%ED%98%95%20%EC%9D%B4%EB%A0%A5%EC%84%9C.doc" download><i class="fa-solid fa-file-word" aria-hidden="true"></i>이력서 (Word)</a>
+        <div class="intro-links">
+            <a class="intro-btn" href="/assets/file/%EC%9D%B4%EC%A7%80%ED%98%95%20%EC%9D%B4%EB%A0%A5%EC%84%9C.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>이력서 (PDF)</a>
+            <a class="intro-btn" href="/assets/file/%EC%9D%B4%EC%A7%80%ED%98%95%20%EC%9D%B4%EB%A0%A5%EC%84%9C.doc" download><i class="fa-solid fa-file-word" aria-hidden="true"></i>이력서 (Word)</a>
         </div>
     </div>
 
-    <div class="intro__cards">
+    <div class="intro-cards">
         <article class="intro-card">
-            <div class="intro-card__title">
+            <div class="intro-card-title">
                 <h2>소개</h2>
-                <span class="intro-card__badge">10년 차</span>
+                <span class="intro-card-badge">10년 차</span>
             </div>
-            <ul class="intro-card__list">
+            <ul class="intro-card-list">
                 <li>한화생명 홈페이지 상주 운영(SM) 및 유지보수 <em>인포웨어</em></li>
                 <li>리액트 기반 병원 플랫폼 공통 UI/UX 컴포넌트 개발 <em>더존비즈온</em></li>
                 <li>퍼블리싱팀 팀장으로 쇼핑몰 구축, 팀 관리, 클라이언트 미팅 <em>아이마케팅</em></li>
@@ -249,11 +249,11 @@
         </article>
 
         <article class="intro-card">
-            <div class="intro-card__title">
+            <div class="intro-card-title">
                 <h2>핵심 기술</h2>
-                <span class="intro-card__badge">UI 개발</span>
+                <span class="intro-card-badge">UI 개발</span>
             </div>
-            <ul class="intro-card__list">
+            <ul class="intro-card-list">
                 <li>HTML5 / 시맨틱 마크업, 웹 표준·웹 접근성</li>
                 <li>CSS3 / SCSS·SASS / 반응형 레이아웃</li>
                 <li>JavaScript / jQuery 인터랙션</li>
@@ -271,45 +271,45 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-    <div class="sect3">
-        <div class="in">
-            <div class="sect_wrap">
-                <div class="left">WHAT</div>
-                <div class="center_box">
-                    <div aria-hidden="true" class="home-clients__hidden-list" style="display:none;">
-                        <div class="home-clients__label ttu">
+    <div class="career-carousel">
+        <div class="career-carousel-inner">
+            <div class="career-carousel-wrap">
+                <div class="career-label-what">WHAT</div>
+                <div class="career-carousel-stage">
+                    <div aria-hidden="true" class="career-data" style="display:none;">
+                        <div class="career-data-item">
                             <p>인포웨어(한화생명 SM)</p>
                             <p class="period">2024.01 ~ 재직중</p>
                         </div>
-                        <div class="home-clients__label ttu">
+                        <div class="career-data-item">
                             <p>더존비즈온</p>
                             <p class="period">2022.09 ~ 2023.09</p>
                         </div>
-                        <div class="home-clients__label ttu">
+                        <div class="career-data-item">
                             <p>아이마케팅 디자인위브</p>
                             <p class="period">2019.11 ~ 2022.06</p>
                         </div>
-                        <div class="home-clients__label ttu">
+                        <div class="career-data-item">
                             <p>웹모아</p>
                             <p class="period">2019.05 ~ 2019.11</p>
                         </div>
-                        <div class="home-clients__label ttu">
+                        <div class="career-data-item">
                             <p>비젠소프트</p>
                             <p class="period">2018.01 ~ 2019.02</p>
                         </div>
-                        <div class="home-clients__label ttu">
+                        <div class="career-data-item">
                             <p>더원소프트</p>
                             <p class="period">2017.10 ~ 2018.01</p>
                         </div>
-                        <div class="home-clients__label ttu">
+                        <div class="career-data-item">
                             <p>드림어드벤처투어</p>
                             <p class="period">2014.11 ~ 2016.04</p>
                         </div>
                     </div>
-                    <div class="center_box__fade center_box__fade--top" aria-hidden="true"></div>
-                    <div class="center_box__fade center_box__fade--bottom" aria-hidden="true"></div>
+                    <div class="career-carousel-stage-fade career-carousel-stage-fade-top" aria-hidden="true"></div>
+                    <div class="career-carousel-stage-fade career-carousel-stage-fade-bottom" aria-hidden="true"></div>
                 </div>
-                <div class="right">EXPERIENCE</div>
+                <div class="career-label-experience">EXPERIENCE</div>
             </div>
         </div>
     </div>
@@ -345,13 +345,13 @@
 
         // 캐러셀을 첫 번째 회사(현재 재직 중)로 되돌림
         function resetToFirstItem() {
-            gsap.set(".center", { rotationX: 0 });
+            gsap.set(".career-carousel-list", { rotationX: 0 });
             updateActiveItem(0);
         }
 
         // 고정(pin)이 풀릴 때 남은 스타일 정리
         function releaseAboutSection() {
-            gsap.set(".sect3", { clearProps: "borderRadius" });
+            gsap.set(".career-carousel", { clearProps: "borderRadius" });
         }
 
         // 회전 각도를 0~360 사이 값으로 맞춤
@@ -429,12 +429,12 @@
             return degrees * (Math.PI / 180);
         }
 
-        // 숨겨 둔 경력 목록(.home-clients__hidden-list)을 읽어 캐러셀용 ul/li를 만듦
-        let hiddenList = Array.from(document.querySelectorAll(".home-clients__hidden-list .home-clients__label"));
+        // 숨겨 둔 경력 목록(.career-data)을 읽어 캐러셀용 ul/li를 만듦
+        let hiddenList = Array.from(document.querySelectorAll(".career-data .career-data-item"));
 
         let ul = document.createElement("ul");
-        ul.id = "result";
-        ul.className = "center";
+        ul.id = "career-list";
+        ul.className = "career-carousel-list";
         ul.style = "translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) rotateX(0deg); transform-origin: 50% 50%;";
 
         function setInitialFocus() {
@@ -443,14 +443,12 @@
 
         var tl1;
 
-        var centerBox = document.querySelector(".center_box");
-        centerBox.appendChild(ul);
+        var carouselStage = document.querySelector(".career-carousel-stage");
+        carouselStage.appendChild(ul);
 
         hiddenList.forEach((div, i) => {
-            var indexPlus1 = i + 1;
-
             let li = document.createElement("li");
-            li.classList.add("home-clients__item", "home-clients__label", "ttu", "list" + indexPlus1);
+            li.classList.add("career-item");
             li.style = "translate: none; rotate: none; scale: none; transform-origin: 50% 50%;";
             li.innerHTML = div.innerHTML;
 
@@ -502,11 +500,11 @@
 
         // 경력 영역을 화면에 고정(pin)하고, 스크롤하는 동안 캐러셀을 한 바퀴(360도) 회전
         function createAboutScrollTimeline() {
-            const sect3El = document.querySelector(".sect3");
+            const carouselEl = document.querySelector(".career-carousel");
 
             return gsap.timeline({
                 scrollTrigger: {
-                    trigger: ".sect3",
+                    trigger: ".career-carousel",
                     pin: true,
                     pinSpacing: true,
                     pinType: "fixed",
@@ -519,7 +517,7 @@
                     markers: false,
                     invalidateOnRefresh: true,
                     onToggle: function (self) {
-                        sect3El.classList.toggle("is-active", self.isActive);
+                        carouselEl.classList.toggle("is-active", self.isActive);
                     },
                     onUpdate: function (self) {
                         syncCarouselState(self);
@@ -533,7 +531,7 @@
                     },
                     onLeave: function () {
                         releaseAboutSection();
-                        gsap.set(".center", { rotationX: 0 });
+                        gsap.set(".career-carousel-list", { rotationX: 0 });
                         updateActiveItem(0);
                     },
                     onEnterBack: function (self) {
@@ -541,7 +539,7 @@
                     },
                 }
             })
-            .fromTo(".center",
+            .fromTo(".career-carousel-list",
                 { rotationX: 0 },
                 { rotationX: 360, ease: "none", duration: 1 }
             );
@@ -577,10 +575,10 @@
                 
                 <div class="tag">PHP, Javascript</div>
                 
-                <div class="content main">
-                    <div class="text-area">
+                <div class="content">
+                    <div class="post-summary">
     <a href="https://www.techways.co.kr/" target="_blank">[캔시스템 바로가기]</a>
-    <p class="info">
+    <p class="post-desc">
         -
     </p>
 </div>
@@ -597,10 +595,10 @@
                 
                 <div class="tag">PHP, Javascript</div>
                 
-                <div class="content main">
-                    <div class="text-area">
+                <div class="content">
+                    <div class="post-summary">
     <a href="https://www.inbone.kr/" target="_blank">[인본병원 바로가기]</a>
-    <p class="info">
+    <p class="post-desc">
         -
     </p>
 </div>
@@ -617,10 +615,10 @@
                 
                 <div class="tag">PHP, Javascript</div>
                 
-                <div class="content main">
-                    <div class="text-area">
+                <div class="content">
+                    <div class="post-summary">
     <a href="https://jeet.kr/" target="_blank">[지트에듀케이션]</a>
-    <p class="info">
+    <p class="post-desc">
         -
     </p>
 </div>
@@ -634,11 +632,11 @@
 
     <!-- 포트폴리오 영역을 스크롤하는 동안 화면 중앙에 떠 있는 로딩바 (아래 스크립트에서 표시) -->
     <div class="loader-line" id="portfolio-loader" role="status" aria-label="포트폴리오를 불러오는 중" aria-hidden="true">
-        <span class="loader-line__track"><span class="loader-line__bar"></span></span>
-        <span class="loader-line__text">Loading</span>
+        <span class="loader-line-track"><span class="loader-line-bar"></span></span>
+        <span class="loader-line-text">Loading</span>
     </div>
 
-    <div class="page-load-status">
+    <div class="portfolio-load-status">
         <span class="infinite-scroll-request"></span>
         <p class="infinite-scroll-last">마지막 페이지입니다.</p>
         <p class="infinite-scroll-error">더 이상 불러올 수 없습니다.</p>
@@ -760,7 +758,7 @@
                 const scrollOptions = {
                     path: '#portfolio .pager .next',
                     append: '.grid-item',
-                    status: '.page-load-status',
+                    status: '.portfolio-load-status',
                     hideNav: '#portfolio .pager',
                     history: false,
                     scrollThreshold: 600,
@@ -882,16 +880,16 @@
 </section>
 
             <footer class="site-footer" id="site-footer">
-    <div class="site-footer__inner">
-        <div class="site-footer__brand">
-            <p class="site-footer__name">Lee Ji Hyeong</p>
-            <p class="site-footer__role">Web Publisher · UI Developer</p>
+    <div class="site-footer-inner">
+        <div class="site-footer-brand">
+            <p class="site-footer-name">Lee Ji Hyeong</p>
+            <p class="site-footer-role">Web Publisher · UI Developer</p>
         </div>
-        <div class="site-footer__info">
-            <p class="site-footer__copy">&copy; 2026 Lee Ji Hyeong. All rights reserved.</p>
-            <p class="site-footer__notice">포트폴리오에 소개된 사이트의 디자인과 이미지 저작권은 각 클라이언트와 원저작자에게 있습니다.</p>
+        <div class="site-footer-info">
+            <p class="site-footer-copy">&copy; 2026 Lee Ji Hyeong. All rights reserved.</p>
+            <p class="site-footer-notice">포트폴리오에 소개된 사이트의 디자인과 이미지 저작권은 각 클라이언트와 원저작자에게 있습니다.</p>
         </div>
-        <a class="site-footer__mail" href="mailto:egbro@naver.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>egbro@naver.com</a>
+        <a class="site-footer-mail" href="mailto:egbro@naver.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>egbro@naver.com</a>
     </div>
 </footer>
 

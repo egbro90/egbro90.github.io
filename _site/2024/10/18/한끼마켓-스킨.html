@@ -47,27 +47,27 @@
             <header>
     <div class="inner">
         <a href="/" class="logo-mark" aria-label="Lee Ji Hyeong">
-            <span class="logo-mark__frame">
-                <svg class="logo-mark__svg" viewBox="0 0 40 40" aria-hidden="true">
-                    <rect class="logo-mark__line logo-mark__box" x="1" y="1" width="38" height="38" rx="11"></rect>
-                    <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--left" d="M15 13 L8 20 L15 27"></path>
-                    <path class="logo-mark__line logo-mark__slash" d="M23 11 L17 29"></path>
-                    <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--right" d="M25 13 L32 20 L25 27"></path>
+            <span class="logo-mark-frame">
+                <svg class="logo-mark-svg" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect class="logo-mark-line logo-mark-box" x="1" y="1" width="38" height="38" rx="11"></rect>
+                    <path class="logo-mark-line logo-mark-bracket logo-mark-bracket-left" d="M15 13 L8 20 L15 27"></path>
+                    <path class="logo-mark-line logo-mark-slash" d="M23 11 L17 29"></path>
+                    <path class="logo-mark-line logo-mark-bracket logo-mark-bracket-right" d="M25 13 L32 20 L25 27"></path>
                 </svg>
             </span>
-            <span class="logo-mark__text">
-                <span class="logo-mark__name">Lee Ji Hyeong</span>
-                <span class="logo-mark__role">Portfolio</span>
+            <span class="logo-mark-text">
+                <span class="logo-mark-name">Lee Ji Hyeong</span>
+                <span class="logo-mark-role">Portfolio</span>
             </span>
         </a>
 
         <div class="header-actions">
-            <div class="search-button">
+            <div class="search-open-button">
                 <button type="button" aria-label="검색">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
             </div>
-            <div class="theme" id="toggleTheme">
+            <div class="theme-toggle" id="toggleTheme">
                 <button type="button" aria-label="테마 변경">
                     <i class="fa-solid fa-sun"></i>
                     <i class="fa-solid fa-moon"></i>
@@ -81,8 +81,8 @@
     // 로고 선 애니메이션(6초 반복)의 마지막 획(오른쪽 괄호) 주기에 맞춰 매번 다시 시작
     // 모바일(768px 이하)은 로고를 한 번 그리고 이름도 한 번 입력한 뒤 계속 표시
     (function () {
-        const nameEl = document.querySelector('.logo-mark__name');
-        const lastStroke = document.querySelector('.logo-mark__bracket--right');
+        const nameEl = document.querySelector('.logo-mark-name');
+        const lastStroke = document.querySelector('.logo-mark-bracket-right');
         if (!nameEl || !lastStroke) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -156,7 +156,7 @@
 
 <!-- 검색 레이어 (검색 버튼을 누르면 아래에서 올라옴) -->
 <div class="search-area">
-    <div class="close-button">
+    <div class="search-close-button">
         <i class="fa-solid fa-xmark"></i>
     </div>
     <div class="inner">
@@ -173,11 +173,11 @@
 </div>
 <script>
     // 검색 레이어 열기·닫기 (jQuery easing 모션)
-    document.querySelector('.search-button').addEventListener('click', function () {
+    document.querySelector('.search-open-button').addEventListener('click', function () {
         $('.search-area').animate({ top: "0" }, 1000, 'easeOutBounce');
     });
 
-    document.querySelector('.close-button').addEventListener('click', function () {
+    document.querySelector('.search-close-button').addEventListener('click', function () {
         $('.search-area').animate({ top: "105%" }, 1000, 'easeInOutBack');
     });
 
@@ -209,7 +209,7 @@
     };
 </script>
 
-            <div class="post-wrap">
+            <div class="post-detail">
     <h1>한끼마켓 스킨</h1>
     <!-- <p class="date">
         Working Date : 18 Oct 2024
@@ -226,9 +226,9 @@
          
     </div> -->
     <div>
-        <div class="text-area">
+        <div class="post-summary">
     <a href="http://sampleimarketing234.godomall.com/" target="_blank">[고도몰 한끼마켓 스킨 바로가기]</a>
-    <p class="info">
+    <p class="post-desc">
         고도몰을 이용한 한끼마켓 스킨입니다.
     </p>
 </div>
@@ -239,16 +239,16 @@
 
 
             <footer class="site-footer" id="site-footer">
-    <div class="site-footer__inner">
-        <div class="site-footer__brand">
-            <p class="site-footer__name">Lee Ji Hyeong</p>
-            <p class="site-footer__role">Web Publisher · UI Developer</p>
+    <div class="site-footer-inner">
+        <div class="site-footer-brand">
+            <p class="site-footer-name">Lee Ji Hyeong</p>
+            <p class="site-footer-role">Web Publisher · UI Developer</p>
         </div>
-        <div class="site-footer__info">
-            <p class="site-footer__copy">&copy; 2026 Lee Ji Hyeong. All rights reserved.</p>
-            <p class="site-footer__notice">포트폴리오에 소개된 사이트의 디자인과 이미지 저작권은 각 클라이언트와 원저작자에게 있습니다.</p>
+        <div class="site-footer-info">
+            <p class="site-footer-copy">&copy; 2026 Lee Ji Hyeong. All rights reserved.</p>
+            <p class="site-footer-notice">포트폴리오에 소개된 사이트의 디자인과 이미지 저작권은 각 클라이언트와 원저작자에게 있습니다.</p>
         </div>
-        <a class="site-footer__mail" href="mailto:egbro@naver.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>egbro@naver.com</a>
+        <a class="site-footer-mail" href="mailto:egbro@naver.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>egbro@naver.com</a>
     </div>
 </footer>
 
