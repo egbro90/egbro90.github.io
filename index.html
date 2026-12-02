@@ -363,11 +363,9 @@ title: Home
     </div>
 
     <div class="page-load-status">
-        <div class="loader-ellips infinite-scroll-request">
-            <span class="loader-ellips__dot"></span>
-            <span class="loader-ellips__dot"></span>
-            <span class="loader-ellips__dot"></span>
-            <span class="loader-ellips__dot"></span>
+        <div class="loader-line infinite-scroll-request" role="status" aria-label="포트폴리오를 불러오는 중">
+            <span class="loader-line__track"><span class="loader-line__bar"></span></span>
+            <span class="loader-line__text">Loading</span>
         </div>
         <p class="infinite-scroll-last">마지막 페이지입니다.</p>
         <p class="infinite-scroll-error">더 이상 불러올 수 없습니다.</p>
@@ -502,6 +500,10 @@ title: Home
                 let infScroll = null;
                 let allLoaded = false;
 
+                // 푸터는 목록을 끝까지 불러온 뒤(마지막 페이지 문구 아래)에만 표시
+                const siteFooter = document.getElementById('site-footer');
+                if (siteFooter) siteFooter.classList.add('is-waiting');
+
                 function createInfScroll() {
                     infScroll = new InfiniteScroll(portfolioList, scrollOptions);
 
@@ -522,6 +524,7 @@ title: Home
 
                     infScroll.on('last', function () {
                         allLoaded = true;
+                        if (siteFooter) siteFooter.classList.remove('is-waiting');
                     });
                 }
 
@@ -538,6 +541,7 @@ title: Home
                 // 추가로 불러온 카드를 지우고 첫 페이지 상태로 되돌림 → 다시 내려오면 처음부터 불러옴
                 function resetPortfolioList() {
                     allLoaded = false;
+                    if (siteFooter) siteFooter.classList.add('is-waiting');
                     infScroll.destroy();
 
                     const added = Array.prototype.slice.call(grid.querySelectorAll('.grid-item'))
