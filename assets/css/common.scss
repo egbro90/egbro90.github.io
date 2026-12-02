@@ -953,6 +953,12 @@ header {
 .post-detail {
     .post-summary {
         padding-top: 20px;
+
+        // 바로가기 링크와 설명 사이 여백
+        .post-desc {
+            margin-top: 12px;
+        }
+
         + p {
             margin-top: 20px;
             padding: 20px;

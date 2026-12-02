@@ -815,6 +815,9 @@ header .inner .header-actions .theme-toggle .fa-sun {
 .post-detail .post-summary {
   padding-top: 20px;
 }
+.post-detail .post-summary .post-desc {
+  margin-top: 12px;
+}
 .post-detail .post-summary + p {
   margin-top: 20px;
   padding: 20px;
