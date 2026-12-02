@@ -129,440 +129,485 @@
 </script>
 
       <section id="about" class="about">
+    <h2>경력</h2>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-<div class="sect3">
-    <div class="in">
-        <div class="sect_wrap">
-            <div class="left">WHAT</div>
-            <div class="center_box">
-                <div aria-hidden="true" class="home-clients__hidden-list" style="display:none;">
-                    <div class="home-clients__label ttu">1 비젠소프트</div>
-                    <div class="home-clients__label ttu">2 디자인위브</div>
-                    <div class="home-clients__label ttu">3 더존비즈온</div>
-                    <div class="home-clients__label ttu">4 한화생명</div>
-                    <div class="home-clients__label ttu">5 비젠소프트</div>
-                    <div class="home-clients__label ttu">6 디자인위브</div>
-                    <div class="home-clients__label ttu">7 더존비즈온</div>
-                    <div class="home-clients__label ttu">8 한화생명</div>
-                    
+    <div class="sect3">
+        <div class="in">
+            <div class="sect_wrap">
+                <div class="left">WHAT</div>
+                <div class="center_box">
+                    <div aria-hidden="true" class="home-clients__hidden-list" style="display:none;">
+                        <div class="home-clients__label ttu">
+                            <p>1. 비젠소프트</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>2 디자인위브</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>3 더존비즈온</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>4. 비젠소프트</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>5. 디자인위브</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>6. 더존비즈온</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>7. 비젠소프트</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                        <div class="home-clients__label ttu">
+                            <p>8. 더존비즈온</p>
+                            <p class="period">25.01.01~26.01.01</p>
+                        </div>
+                    </div>
+                    <div class="center_box__fade center_box__fade--top" aria-hidden="true"></div>
+                    <div class="center_box__fade center_box__fade--bottom" aria-hidden="true"></div>
                 </div>
-                <div class="center_box__fade center_box__fade--top" aria-hidden="true"></div>
-                <div class="center_box__fade center_box__fade--bottom" aria-hidden="true"></div>
+                <div class="right">EXPERIENCE</div>
             </div>
-            <div class="right">EXPERIENCE</div>
         </div>
     </div>
-</div>
 
-<script>
-    gsap.registerPlugin(ScrollTrigger);
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
 
-    function setMobileNormalizeScroll(enabled) {
-        if (!window.matchMedia("(max-width: 768px)").matches) return;
-        ScrollTrigger.normalizeScroll(!!enabled);
-    }
-
-    function arrangeElements(list, total, baseRadius) {
-        const angleStep = 360 / total;
-
-        for (let i = 0; i < total; i++) {
-            const element = list[i];
-            const theta = i * angleStep;
-
-            const x = 0;
-            const y = baseRadius * Math.sin(toRadians(theta));
-            const z = baseRadius * Math.cos(toRadians(theta));
-            const rotation = -theta;
-
-            element.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) rotateX(${rotation}deg)`;
+        function setMobileNormalizeScroll(enabled) {
+            if (!window.matchMedia("(max-width: 768px)").matches) return;
+            ScrollTrigger.normalizeScroll(!!enabled);
         }
-    }
 
-    function angleDiff(a, b) {
-        let diff = Math.abs(a - b) % 360;
-        return diff > 180 ? 360 - diff : diff;
-    }
+        function arrangeElements(list, total, baseRadius) {
+            const angleStep = 360 / total;
 
-    function resetToFirstItem() {
-        gsap.set(".center", { rotationX: 0 });
-        updateActiveItem(0);
-    }
+            for (let i = 0; i < total; i++) {
+                const element = list[i];
+                const theta = i * angleStep;
 
-    function releaseAboutSection() {
-        gsap.set(".sect3", { clearProps: "borderRadius" });
-    }
+                const x = 0;
+                const y = baseRadius * Math.sin(toRadians(theta));
+                const z = baseRadius * Math.cos(toRadians(theta));
+                const rotation = -theta;
 
-    function normalizeRotation(value) {
-        return ((value % 360) + 360) % 360;
-    }
-
-    function syncCarouselState(scrollTrigger) {
-        const st = scrollTrigger || (tl1 && tl1.scrollTrigger);
-        if (!st) return;
-
-        if (!st.isActive) {
-            if (st.progress <= 0.01) resetToFirstItem();
-            return;
-        }
-        if (st.progress <= 0.02 && st.direction < 0) {
-            resetToFirstItem();
-            return;
-        }
-        updateActiveItem(st.progress * 360);
-    }
-
-    function updateActiveItem(rotateXValue) {
-        const items = Array.from(ul.children);
-        const total = items.length;
-        if (!total) return;
-
-        const angleStep = 360 / total;
-        const normalizedRotation = normalizeRotation(rotateXValue);
-        let activeIndex = 0;
-        let bestDistance = Infinity;
-
-        for (let i = 0; i < total; i++) {
-            const distance = angleDiff(i * angleStep, normalizedRotation);
-            if (distance < bestDistance) {
-                bestDistance = distance;
-                activeIndex = i;
+                element.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) rotateX(${rotation}deg)`;
             }
         }
 
-        items.forEach((item, i) => {
-            const distance = angleDiff(i * angleStep, normalizedRotation);
-            const isActive = i === activeIndex;
+        function angleDiff(a, b) {
+            let diff = Math.abs(a - b) % 360;
+            return diff > 180 ? 360 - diff : diff;
+        }
 
-            let relativeAngle = i * angleStep - normalizedRotation;
-            relativeAngle = ((relativeAngle + 540) % 360) - 180;
-            const depthFactor = Math.cos(toRadians(relativeAngle));
+        function resetToFirstItem() {
+            gsap.set(".center", { rotationX: 0 });
+            updateActiveItem(0);
+        }
 
-            let opacity;
-            if (isActive) {
-                opacity = 1;
-            } else if (depthFactor > 0) {
-                opacity = 0.3 + 0.55 * depthFactor;
-            } else {
-                opacity = 0.1 + 0.16 * (1 + depthFactor);
+        function releaseAboutSection() {
+            gsap.set(".sect3", { clearProps: "borderRadius" });
+        }
+
+        function normalizeRotation(value) {
+            return ((value % 360) + 360) % 360;
+        }
+
+        function syncCarouselState(scrollTrigger) {
+            const st = scrollTrigger || (tl1 && tl1.scrollTrigger);
+            if (!st) return;
+
+            if (!st.isActive) {
+                if (st.progress <= 0.01) resetToFirstItem();
+                return;
             }
+            if (st.progress <= 0.02 && st.direction < 0) {
+                resetToFirstItem();
+                return;
+            }
+            updateActiveItem(st.progress * 360);
+        }
 
-            let blur = 0;
-            if (!isActive) {
-                blur = Math.min(distance / 20, 2.5);
-                if (depthFactor < 0) {
-                    blur = Math.min(blur + Math.abs(depthFactor) * 2.2, 4);
+        function updateActiveItem(rotateXValue) {
+            const items = Array.from(ul.children);
+            const total = items.length;
+            if (!total) return;
+
+            const angleStep = 360 / total;
+            const normalizedRotation = normalizeRotation(rotateXValue);
+            let activeIndex = 0;
+            let bestDistance = Infinity;
+
+            for (let i = 0; i < total; i++) {
+                const distance = angleDiff(i * angleStep, normalizedRotation);
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    activeIndex = i;
                 }
             }
 
-            item.classList.toggle('active', isActive);
-            item.style.opacity = opacity.toFixed(2);
-            item.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : 'none';
-        });
-    }
+            items.forEach((item, i) => {
+                const distance = angleDiff(i * angleStep, normalizedRotation);
+                const isActive = i === activeIndex;
 
-    function toRadians(degrees) {
-        return degrees * (Math.PI / 180);
-    }
+                let relativeAngle = i * angleStep - normalizedRotation;
+                relativeAngle = ((relativeAngle + 540) % 360) - 180;
+                const depthFactor = Math.cos(toRadians(relativeAngle));
 
-    let hiddenList = Array.from(document.querySelectorAll(".home-clients__hidden-list .home-clients__label"));
+                let opacity;
+                if (isActive) {
+                    opacity = 1;
+                } else if (depthFactor > 0) {
+                    opacity = 0.3 + 0.55 * depthFactor;
+                } else {
+                    opacity = 0.1 + 0.16 * (1 + depthFactor);
+                }
 
-    let ul = document.createElement("ul");
-    ul.id = "result";
-    ul.className = "center";
-    ul.style = "translate: none;rotate: none;scale: none;transform: translate3d(0px, 0px, 0px) rotateX(0deg);transform-origin: 50% 50%;"
+                let blur = 0;
+                if (!isActive) {
+                    blur = Math.min(distance / 20, 2.5);
+                    if (depthFactor < 0) {
+                        blur = Math.min(blur + Math.abs(depthFactor) * 2.2, 4);
+                    }
+                }
 
-    function setInitialFocus() {
-        resetToFirstItem();
-    }
-
-    var tl1;
-
-    var centerBox = document.querySelector(".center_box");
-    centerBox.appendChild(ul);
-
-    hiddenList.forEach((div, i) => {
-        var indexPlus1 = i + 1
-
-        let li = document.createElement("li");
-        li.classList.add("home-clients__item", "home-clients__label", "ttu", "list" + indexPlus1);
-        li.style = "translate: none; rotate: none; scale: none; transform-origin: 50% 50%;";
-        li.textContent = div.textContent;
-
-        ul.appendChild(li);
-    });
-
-    function getCarouselRadius() {
-        const width = window.innerWidth;
-        if (width <= 480) return 78;
-        if (width <= 768) return 102;
-        if (width <= 1024) return 220;
-        return 340;
-    }
-
-    function onWindowResize() {
-        const baseRadius = getCarouselRadius();
-        const total = hiddenList.length;
-
-        arrangeElements(Array.from(ul.children), total, baseRadius);
-        syncCarouselState();
-    }
-
-    window.addEventListener('load', function () {
-        onWindowResize();
-        setInitialFocus();
-        ScrollTrigger.refresh();
-        syncCarouselState();
-    });
-    window.addEventListener('resize', function () {
-        onWindowResize();
-        ScrollTrigger.refresh();
-        syncCarouselState();
-    });
-
-    document.querySelector('.logo-mark')?.addEventListener('click', function () {
-        requestAnimationFrame(function () {
-            setTimeout(resetToFirstItem, 50);
-        });
-    });
-
-    function createAboutScrollTimeline() {
-        const sect3El = document.querySelector(".sect3");
-
-        return gsap.timeline({
-            scrollTrigger: {
-                trigger: ".sect3",
-                pin: true,
-                pinSpacing: true,
-                pinType: "fixed",
-                scrub: true,
-                fastScrollEnd: true,
-                start: "top top",
-                end: "+=131%",
-                ease: "none",
-                markers: false,
-                invalidateOnRefresh: true,
-                onToggle: function (self) {
-                    sect3El.classList.toggle("is-active", self.isActive);
-                    setMobileNormalizeScroll(self.isActive);
-                },
-                onUpdate: function (self) {
-                    syncCarouselState(self);
-                },
-                onScrubComplete: function (self) {
-                    syncCarouselState(self);
-                },
-                onLeaveBack: function () {
-                    setMobileNormalizeScroll(false);
-                    releaseAboutSection();
-                    resetToFirstItem();
-                },
-                onLeave: function () {
-                    setMobileNormalizeScroll(false);
-                    releaseAboutSection();
-                    gsap.set(".center", { rotationX: 0 });
-                    updateActiveItem(0);
-                    requestAnimationFrame(function () {
-                        ScrollTrigger.refresh();
-                    });
-                },
-                onEnterBack: function (self) {
-                    syncCarouselState(self);
-                },
-            }
-        })
-        .fromTo(".center",
-            { rotationX: 0 },
-            { rotationX: 360, ease: "none", duration: 1 }
-        );
-    }
-
-    ScrollTrigger.matchMedia({
-        "(max-width: 768px)": function () {
-            tl1 = createAboutScrollTimeline();
-            return function () {
-                setMobileNormalizeScroll(false);
-            };
-        },
-        "(min-width: 769px)": function () {
-            tl1 = createAboutScrollTimeline();
+                item.classList.toggle('active', isActive);
+                item.style.opacity = opacity.toFixed(2);
+                item.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : 'none';
+            });
         }
-    });
 
-    setInitialFocus();
+        function toRadians(degrees) {
+            return degrees * (Math.PI / 180);
+        }
 
-    ScrollTrigger.addEventListener("refresh", syncCarouselState);
-</script>
+        let hiddenList = Array.from(document.querySelectorAll(".home-clients__hidden-list .home-clients__label"));
+
+        let ul = document.createElement("ul");
+        ul.id = "result";
+        ul.className = "center";
+        ul.style = "translate: none;rotate: none;scale: none;transform: translate3d(0px, 0px, 0px) rotateX(0deg);transform-origin: 50% 50%;"
+
+        function setInitialFocus() {
+            resetToFirstItem();
+        }
+
+        var tl1;
+
+        var centerBox = document.querySelector(".center_box");
+        centerBox.appendChild(ul);
+
+        hiddenList.forEach((div, i) => {
+            var indexPlus1 = i + 1
+
+            let li = document.createElement("li");
+            li.classList.add("home-clients__item", "home-clients__label", "ttu", "list" + indexPlus1);
+            li.style = "translate: none; rotate: none; scale: none; transform-origin: 50% 50%;";
+            li.innerHTML = div.innerHTML;
+
+            ul.appendChild(li);
+        });
+
+        function getCarouselRadius() {
+            const width = window.innerWidth;
+            if (width <= 480) return 78;
+            if (width <= 768) return 102;
+            if (width <= 1024) return 220;
+            return 340;
+        }
+
+        function onWindowResize() {
+            const baseRadius = getCarouselRadius();
+            const total = hiddenList.length;
+
+            arrangeElements(Array.from(ul.children), total, baseRadius);
+            syncCarouselState();
+        }
+
+        window.addEventListener('load', function () {
+            onWindowResize();
+            setInitialFocus();
+            ScrollTrigger.refresh();
+            syncCarouselState();
+        });
+        window.addEventListener('resize', function () {
+            onWindowResize();
+            ScrollTrigger.refresh();
+            syncCarouselState();
+        });
+
+        document.querySelector('.logo-mark')?.addEventListener('click', function () {
+            requestAnimationFrame(function () {
+                setTimeout(resetToFirstItem, 50);
+            });
+        });
+
+        function createAboutScrollTimeline() {
+            const sect3El = document.querySelector(".sect3");
+
+            return gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".sect3",
+                    pin: true,
+                    pinSpacing: true,
+                    pinType: "fixed",
+                    scrub: true,
+                    fastScrollEnd: true,
+                    start: "top top",
+                    end: "+=131%",
+                    ease: "none",
+                    markers: false,
+                    invalidateOnRefresh: true,
+                    onToggle: function (self) {
+                        sect3El.classList.toggle("is-active", self.isActive);
+                        setMobileNormalizeScroll(self.isActive);
+                    },
+                    onUpdate: function (self) {
+                        syncCarouselState(self);
+                    },
+                    onScrubComplete: function (self) {
+                        syncCarouselState(self);
+                    },
+                    onLeaveBack: function () {
+                        setMobileNormalizeScroll(false);
+                        releaseAboutSection();
+                        resetToFirstItem();
+                    },
+                    onLeave: function () {
+                        setMobileNormalizeScroll(false);
+                        releaseAboutSection();
+                        gsap.set(".center", { rotationX: 0 });
+                        updateActiveItem(0);
+                        requestAnimationFrame(function () {
+                            ScrollTrigger.refresh();
+                        });
+                    },
+                    onEnterBack: function (self) {
+                        syncCarouselState(self);
+                    },
+                }
+            })
+            .fromTo(".center",
+                { rotationX: 0 },
+                { rotationX: 360, ease: "none", duration: 1 }
+            );
+        }
+
+        ScrollTrigger.matchMedia({
+            "(max-width: 768px)": function () {
+                tl1 = createAboutScrollTimeline();
+                return function () {
+                    setMobileNormalizeScroll(false);
+                };
+            },
+            "(min-width: 769px)": function () {
+                tl1 = createAboutScrollTimeline();
+            }
+        });
+
+        setInitialFocus();
+
+        ScrollTrigger.addEventListener("refresh", syncCarouselState);
+    </script>
 </section>
 
 <section id="portfolio">
-<div class="portfolio-area">
-  <ul class="portfolio-list grid">
-    
-    <li class="grid-item">
-        <h3><a href="/2024/10/18/3.-%EC%9E%90%EC%97%B0%EC%A3%BC%EC%9D%98-%EC%84%B1%ED%98%95%EC%99%B8%EA%B3%BC.html">3. 자연주의 성형외과</a></h3>
-        <p class="date" style="display:none;">
-          <span class="date">2024.10.18</span>
-        </p>
-        
-        <div class="tag">PHP, Javascript</div>
-        
-        <div class="content">
-          <div class="text-area">
-    <a href="https://naturalface.co.kr/intro/index.php" target="_blank">자연주의 성형외과 바로가기</a>
+    <h2>포트폴리오</h2>
+    <div class="portfolio-area">
+        <ul class="portfolio-list grid">
+            
+            <li class="grid-item">
+                <h3><a href="/2024/10/18/%EC%9E%90%EC%97%B0%EC%A3%BC%EC%9D%98-%EC%84%B1%ED%98%95%EC%99%B8%EA%B3%BC.html">자연주의 성형외과</a></h3>
+                <p class="date" style="display:none;">
+                    <span class="date">2024.10.18</span>
+                </p>
+                
+                <div class="tag">PHP, Javascript</div>
+                
+                <div class="content main">
+                    <div class="text-area">
+    <a href="https://naturalface.co.kr/intro/index.php" target="_blank">[자연주의 성형외과 바로가기]</a>
     <p class="info">
         -
     </p>
 </div>
-<p><img src="http://localhost:4000/assets/images/portfolio-자연주의 성형외과.png" alt="자연주의 성형외과" /></p>
+<p><img src="http://localhost:4000/assets/images/자연주의.png" alt="자연주의 성형외과" /></p>
 
-        </div>
-    </li>
-    
-    <li class="grid-item">
-        <h3><a href="/2024/10/18/2.-%ED%95%9C%EB%81%BC%EB%A7%88%EC%BC%93-%EC%8A%A4%ED%82%A8.html">2. 한끼마켓 스킨</a></h3>
-        <p class="date" style="display:none;">
-          <span class="date">2024.10.18</span>
-        </p>
-        
-        <div class="tag">Godo, PHP, Interactive motion, Javascript</div>
-        
-        <div class="content">
-          <div class="text-area">
-    <a href="http://sampleimarketing234.godomall.com/" target="_blank">고도몰 한끼마켓 스킨 바로가기</a>
+                </div>
+            </li>
+            
+            <li class="grid-item">
+                <h3><a href="/2024/10/18/%ED%95%9C%EB%81%BC%EB%A7%88%EC%BC%93-%EC%8A%A4%ED%82%A8.html">한끼마켓 스킨</a></h3>
+                <p class="date" style="display:none;">
+                    <span class="date">2024.10.18</span>
+                </p>
+                
+                <div class="tag">Godo, PHP, Interactive motion, Javascript</div>
+                
+                <div class="content main">
+                    <div class="text-area">
+    <a href="http://sampleimarketing234.godomall.com/" target="_blank">[고도몰 한끼마켓 스킨 바로가기]</a>
     <p class="info">
         고도몰을 이용한 한끼마켓 스킨입니다.
     </p>
 </div>
-<p><img src="http://localhost:4000/assets/images/portfolio-한끼마켓.png" alt="고도몰 한끼마켓 스킨" /></p>
+<p><img src="http://localhost:4000/assets/images/한끼마켓.png" alt="고도몰 한끼마켓 스킨" /></p>
 
-        </div>
-    </li>
-    
-    <li class="grid-item">
-        <h3><a href="/2024/10/18/10.-%ED%85%8C%EC%8A%A4%ED%8A%B84.html">10. 테스트4</a></h3>
-        <p class="date" style="display:none;">
-          <span class="date">2024.10.18</span>
-        </p>
-        
-        <div class="tag">PHP, Javascript</div>
-        
-        <div class="content">
-          <div class="text-area">
-    <a href="https://naturalface.co.kr/intro/index.php" target="_blank">테스트4</a>
+                </div>
+            </li>
+            
+            <li class="grid-item">
+                <h3><a href="/2024/10/18/%EA%B5%AC%EB%AF%B8%EB%B2%A0%EC%96%B4-%EC%8A%A4%ED%82%A8.html">구미베어 스킨</a></h3>
+                <p class="date" style="display:none;">
+                    <span class="date">2024.10.18</span>
+                </p>
+                
+                <div class="tag">Godo, PHP, Interactive motion, Javascript</div>
+                
+                <div class="content main">
+                    <div class="text-area">
+    <a href="http://sampleimarketing228.godomall.com/" target="_blank">[고도몰 구미베어 스킨 바로가기]</a>
     <p class="info">
-        -
+        
     </p>
 </div>
-<p><img src="http://localhost:4000/assets/images/portfolio-이에이그룹.png" alt="이에이그룹" /></p>
+<p><img src="http://localhost:4000/assets/images/구미베어.png" alt="고도몰 구미베어 스킨" /></p>
 
+                </div>
+            </li>
+            
+        </ul>
+    </div>
+
+    <div class="page-load-status">
+        <div class="loader-ellips infinite-scroll-request">
+            <span class="loader-ellips__dot"></span>
+            <span class="loader-ellips__dot"></span>
+            <span class="loader-ellips__dot"></span>
+            <span class="loader-ellips__dot"></span>
         </div>
-    </li>
+        <p class="infinite-scroll-last">마지막 페이지입니다.</p>
+        <p class="infinite-scroll-error">더 이상 불러올 수 없습니다.</p>
+    </div>
+
     
-  </ul>
-</div>
+    <div class="pager">
+        
+    </div>
+    
 
-<div class="page-load-status">
-  <div class="loader-ellips infinite-scroll-request">
-    <span class="loader-ellips__dot"></span>
-    <span class="loader-ellips__dot"></span>
-    <span class="loader-ellips__dot"></span>
-    <span class="loader-ellips__dot"></span>
-  </div>
-  <p class="infinite-scroll-last">마지막 페이지입니다.</p>
-  <p class="infinite-scroll-error">더 이상 불러올 수 없습니다.</p>
-</div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const grid = document.querySelector('#portfolio .grid');
+            if (!grid) return;
 
+            const MOBILE_BREAKPOINT = 768;
 
-<div class="pager">
-  
-    <a href="/page4/" class="next">Next &raquo;</a>
-  
-</div>
+            function isMobilePortfolio() {
+                return window.innerWidth <= MOBILE_BREAKPOINT;
+            }
 
+            function getMasonryGutter() {
+                const width = window.innerWidth;
+                if (width <= MOBILE_BREAKPOINT) return 0;
+                if (width <= 1024) return 30;
+                return 50;
+            }
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const grid = document.querySelector('#portfolio .grid');
-    if (!grid) return;
+            let msnry = null;
 
-    const MOBILE_BREAKPOINT = 768;
+            if (isMobilePortfolio()) {
+                grid.classList.remove('are-images-unloaded');
+            } else {
+                msnry = new Masonry(grid, {
+                    itemSelector: 'none',
+                    columnWidth: '.grid-item',
+                    percentPosition: true,
+                    horizontalOrder: true,
+                    gutter: getMasonryGutter(),
+                    // 카드 등장 효과: 아래에서 살짝 떠오르며 페이드인, 카드마다 시차
+                    hiddenStyle: { opacity: 0, transform: 'translateY(40px)' },
+                    visibleStyle: { opacity: 1, transform: 'translateY(0)' },
+                    transitionDuration: '0.7s',
+                    stagger: 120,
+                });
 
-    function isMobilePortfolio() {
-      return window.innerWidth <= MOBILE_BREAKPOINT;
-    }
+                // 글을 모두 불러온 뒤 마지막 줄이 다 차지 않으면 그 줄의 카드는 높이가 가장 짧은 열에 배치
+                // (중간 페이지에서는 적용하지 않아야 다음 페이지가 붙을 때 기존 카드가 움직이지 않음)
+                const TOTAL_POSTS = 9;
+                const baseHorizontalColPosition = msnry._getHorizontalColPosition;
+                msnry._getHorizontalColPosition = function (colSpan, item) {
+                    const position = baseHorizontalColPosition.call(this, colSpan, item);
+                    const total = this.items.length;
+                    const remainder = total % this.cols;
+                    const lastRowStart = total - remainder;
+                    const index = this.items.indexOf(item);
 
-    function getMasonryGutter() {
-      const width = window.innerWidth;
-      if (width <= MOBILE_BREAKPOINT) return 0;
-      if (width <= 1024) return 30;
-      return 50;
-    }
+                    if (total >= TOTAL_POSTS && remainder && index >= lastRowStart) {
+                        return this._getTopColPosition(colSpan);
+                    }
+                    return position;
+                };
 
-    let msnry = null;
+                imagesLoaded(grid, function () {
+                    grid.classList.remove('are-images-unloaded');
+                    msnry.options.itemSelector = '.grid-item';
+                    msnry.appended(grid.querySelectorAll('.grid-item'));
+                    msnry.layout();
+                });
+            }
 
-    if (isMobilePortfolio()) {
-      grid.classList.remove('are-images-unloaded');
-    } else {
-      msnry = new Masonry(grid, {
-        itemSelector: 'none',
-        columnWidth: '.grid-item',
-        percentPosition: true,
-        horizontalOrder: true,
-        gutter: getMasonryGutter(),
-      });
+            function layoutMasonry() {
+                if (!msnry) return;
+                msnry.options.gutter = getMasonryGutter();
+                msnry.layout();
+            }
 
-      imagesLoaded(grid, function () {
-        grid.classList.remove('are-images-unloaded');
-        msnry.options.itemSelector = '.grid-item';
-        msnry.appended(grid.querySelectorAll('.grid-item'));
-        msnry.layout();
-      });
-    }
+            let resizeTimer;
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(layoutMasonry, 150);
+            });
 
-    function layoutMasonry() {
-      if (!msnry) return;
-      msnry.options.gutter = getMasonryGutter();
-      msnry.layout();
-    }
+            const portfolioList = document.querySelector('#portfolio .portfolio-list');
+            const nextLink = document.querySelector('#portfolio .pager .next');
 
-    let resizeTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(layoutMasonry, 150);
-    });
+            if (portfolioList && nextLink) {
+                const scrollOptions = {
+                    path: '#portfolio .pager .next',
+                    append: '.grid-item',
+                    status: '.page-load-status',
+                    hideNav: '#portfolio .pager',
+                    history: false,
+                    scrollThreshold: isMobilePortfolio() ? 250 : 400,
+                };
 
-    const portfolioList = document.querySelector('#portfolio .portfolio-list');
-    const nextLink = document.querySelector('#portfolio .pager .next');
+                if (msnry) {
+                    scrollOptions.outlayer = msnry;
+                }
 
-    if (portfolioList && nextLink) {
-      const scrollOptions = {
-        path: '#portfolio .pager .next',
-        append: '.grid-item',
-        status: '.page-load-status',
-        hideNav: '#portfolio .pager',
-        history: false,
-        scrollThreshold: isMobilePortfolio() ? 250 : 400,
-      };
+                const infScroll = new InfiniteScroll(portfolioList, scrollOptions);
 
-      if (msnry) {
-        scrollOptions.outlayer = msnry;
-      }
-
-      const infScroll = new InfiniteScroll(portfolioList, scrollOptions);
-
-      if (isMobilePortfolio()) {
-        infScroll.on('append', function () {
-          requestAnimationFrame(function () {
-            ScrollTrigger.refresh();
-          });
+                if (isMobilePortfolio()) {
+                    infScroll.on('append', function () {
+                        requestAnimationFrame(function () {
+                            ScrollTrigger.refresh();
+                        });
+                    });
+                }
+            }
         });
-      }
-    }
-  });
-</script>
+    </script>
 </section>
 
     </div>

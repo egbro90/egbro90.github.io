@@ -23,7 +23,7 @@ html {
 
 #wrapper {
     min-height: 200vh;
-    padding: 86px 20px 20px;
+    padding: 100px 20px 20px;
     overflow: hidden;
     &.dark {
         header {
@@ -359,6 +359,16 @@ footer {
     background: inherit;
 }
 
+// Home section titles (경력, 포트폴리오)
+#about > h2,
+#portfolio > h2 {
+    text-align: center;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    margin: 0;
+    padding-top: 100px;
+}
+
 .sect3 {
     position: relative;
     height: 100vh;
@@ -383,7 +393,6 @@ footer {
             height: 100vh;
             perspective: 1000px;
             position: relative;
-            padding-bottom: 12vh;
             box-sizing: border-box;
             min-width: 0;
 
@@ -437,6 +446,16 @@ footer {
                 text-align: center;
                 will-change: transform, opacity, filter;
 
+                p {
+                    margin: 0;
+                    line-height: 1.2;
+
+                    &.period {
+                        font-size: 0.5em;
+                        margin-top: 0.2em;
+                    }
+                }
+
                 &.active {
                     color: #000;
                 }
@@ -472,6 +491,8 @@ footer {
             height: auto;
             margin-bottom: 40px;
             width: calc(33.333% - 34px);
+            // Masonry 등장/이동 애니메이션 곡선 (빠르게 시작해서 부드럽게 멈춤)
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
             h3 {
                 position: relative;
                 padding-bottom: 10px;
@@ -502,6 +523,24 @@ footer {
         }
     }
 }
+
+// 포트폴리오 상세
+.post-wrap {
+    .text-area {
+        padding-top: 20px;
+        + p {
+            margin-top:20px;
+            padding: 20px;
+            img {
+                width:100%;
+            }
+        }
+    }
+    .text-area + p {
+        
+    }
+}
+
 
 // 검색영역
 .search-area {

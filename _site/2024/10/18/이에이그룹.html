@@ -1,0 +1,158 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이에이그룹</title>
+
+    <!-- 스타일시트 -->
+    <script src="https://kit.fontawesome.com/6eaf0048b8.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/assets/css/font.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/common.css">
+
+    <!-- 라이브러리 -->
+    <script type="text/javascript" src="//code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="/assets/js/jquery.easing.min.js"></script>
+    <script src="/assets/js/masonry.pkgd.min.js"></script>
+    <script src="/assets/js/simple-jekyll-search.js"></script>
+    <script src="/assets/js/infinite-scroll.js"></script>
+  </head>
+  <body>
+    <div id="wrapper">
+      <header>
+  <div class="inner">
+    <a href="/" class="logo-mark" aria-label="Lee Ji Hyeong">
+      <span class="logo-mark__frame">
+        <span class="logo-mark__ring logo-mark__ring--outer"></span>
+        <span class="logo-mark__ring logo-mark__ring--inner"></span>
+        <span class="logo-mark__carousel">
+          <span class="logo-mark__letter">L</span>
+          <span class="logo-mark__letter">J</span>
+          <span class="logo-mark__letter">H</span>
+        </span>
+      </span>
+      <span class="logo-mark__text">
+        <span class="logo-mark__name">Lee Ji Hyeong</span>
+        <span class="logo-mark__role">Portfolio</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <div class="search-button">
+        <button type="button" aria-label="검색">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+      <div class="theme" id="toggleTheme">
+        <button type="button" aria-label="테마 변경">
+          <i class="fa-solid fa-sun"></i>
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+<script>
+  document.getElementById("toggleTheme").addEventListener("click", () => {
+    const wrapper = document.getElementById("wrapper");
+
+    if (wrapper.classList.contains("dark")) {
+        wrapper.classList.remove("dark");
+        localStorage.setItem("darkTheme", "false");
+    } else {
+        wrapper.classList.add("dark");
+        localStorage.setItem("darkTheme", "true");
+    }
+  });
+
+  const storedTheme = localStorage.getItem("darkTheme");
+  if (storedTheme !== null) {
+      if (storedTheme === "true") {
+        wrapper.classList.add("dark");
+      }
+  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      wrapper.classList.add("dark");
+  }
+</script>
+
+<div class="search-area">
+  <div class="close-button">
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+  <div class="inner">
+    <div class="search-box">
+      <input id="search-input"
+        type="text"
+        spellcheck="false"
+        placeholder="검색어를 입력하세요."
+      >
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <ul id="search-results"></ul>
+  </div>
+</div>
+<script>
+  document.querySelector('.search-button').addEventListener('click', function(){
+    $('.search-area').animate({top: "0"}, 1000, 'easeOutBounce');
+  });
+
+  document.querySelector('.close-button').addEventListener('click', function(){
+    $('.search-area').animate({top: "105%"}, 1000, 'easeInOutBack');
+  });
+
+  window.simpleJekyllSearch = new SimpleJekyllSearch({
+    searchInput: document.getElementById('search-input'),
+    resultsContainer: document.getElementById('search-results'),
+    json: '/assets/json/search.json',
+    searchResultTemplate: `
+      <li class="result-list">
+        <dl>
+          <dt>
+            <a href="{url}">{title}</a>
+          </dt>
+          <dd>
+            {tags}
+          </dd>
+        </dl>
+      </li>
+    `,
+    noResultsText: `
+      <li class="no-result">No results found</li>
+    `,
+    limit: 300,
+  });
+
+  window.onload = function() {
+    window.simpleJekyllSearch.search(document.getElementById('search-input').value);
+  };
+</script>
+
+      <div class="post-wrap">
+  <h1>이에이그룹</h1>
+  <!-- <p class="date">
+    Working Date : 18 Oct 2024  
+  </p> -->
+  <!-- <div class="post-tag-wrapper">
+     
+    <span class="tag">#PHP</span>
+    
+    <span class="tag">#Javascript</span>
+     
+  </div> -->
+  <div>
+    <div class="text-area">
+    <a href="https://naturalface.co.kr/intro/index.php" target="_blank">[이에이그룹]</a>
+    <p class="info">
+        -
+    </p>
+</div>
+<p><img src="http://localhost:4000/assets/images/이에이그룹.jpg" alt="이에이그룹" /></p>
+
+  </div>
+</div>
+
+
+    </div>
+  </body>
+</html>

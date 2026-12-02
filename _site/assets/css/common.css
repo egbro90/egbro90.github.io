@@ -18,7 +18,7 @@ html {
 
 #wrapper {
   min-height: 200vh;
-  padding: 86px 20px 20px;
+  padding: 100px 20px 20px;
   overflow: hidden;
 }
 #wrapper.dark {
@@ -290,6 +290,15 @@ footer .scroll-progressbar .move-top-button {
   background: inherit;
 }
 
+#about > h2,
+#portfolio > h2 {
+  text-align: center;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  margin: 0;
+  padding-top: 100px;
+}
+
 .sect3 {
   position: relative;
   height: 100vh;
@@ -313,7 +322,6 @@ footer .scroll-progressbar .move-top-button {
   height: 100vh;
   perspective: 1000px;
   position: relative;
-  padding-bottom: 12vh;
   box-sizing: border-box;
   min-width: 0;
 }
@@ -363,6 +371,14 @@ footer .scroll-progressbar .move-top-button {
   text-align: center;
   will-change: transform, opacity, filter;
 }
+.sect3 .sect_wrap .center li p {
+  margin: 0;
+  line-height: 1.2;
+}
+.sect3 .sect_wrap .center li p.period {
+  font-size: 0.5em;
+  margin-top: 0.2em;
+}
 .sect3 .sect_wrap .center li.active {
   color: #000;
 }
@@ -392,6 +408,7 @@ footer .scroll-progressbar .move-top-button {
   height: auto;
   margin-bottom: 40px;
   width: calc(33.333% - 34px);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 .portfolio-area .grid .grid-item h3 {
   position: relative;
@@ -421,6 +438,16 @@ footer .scroll-progressbar .move-top-button {
   overflow: hidden;
 }
 
+.post-wrap .text-area {
+  padding-top: 20px;
+}
+.post-wrap .text-area + p {
+  margin-top: 20px;
+  padding: 20px;
+}
+.post-wrap .text-area + p img {
+  width: 100%;
+}
 .search-area {
   display: flex;
   position: fixed;
