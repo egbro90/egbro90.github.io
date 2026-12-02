@@ -1,6 +1,13 @@
 [
     
         {
+            "title"      : "WEHAGO H",
+            "tags"       : "React, Javascript",
+            "date"       : "2024.10.18",
+            "url"        : "/2024/10/18/WEHAGO-H.html"
+        },
+    
+        {
             "title"      : "비타민스킨",
             "tags"       : "PHP, Javascript",
             "date"       : "2024.10.18",
@@ -9,7 +16,7 @@
     
         {
             "title"      : "나이스웨더",
-            "tags"       : "Cafe24, Javascript",
+            "tags"       : "PM, PL",
             "date"       : "2024.10.18",
             "url"        : "/2024/10/18/%EB%82%98%EC%9D%B4%EC%8A%A4%EC%9B%A8%EB%8D%94.html"
         },
