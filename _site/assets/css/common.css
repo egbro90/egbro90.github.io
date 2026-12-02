@@ -572,9 +572,10 @@ footer .scroll-progressbar .move-top-button {
 }
 
 .site-footer {
-  max-width: 1200px;
-  margin: 40px auto 0;
+  width: 100vw;
+  margin: 40px 0 0 calc(50% - 50vw);
   padding: 0 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
   word-break: keep-all;
   animation: footer-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -586,8 +587,9 @@ footer .scroll-progressbar .move-top-button {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 24px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 32px 0 40px;
-  border-top: 1px solid rgba(0, 0, 0, 0.15);
 }
 .site-footer__name {
   font-family: "Transducer", sans-serif;
@@ -629,7 +631,7 @@ footer .scroll-progressbar .move-top-button {
   opacity: 1;
 }
 
-#wrapper.dark .site-footer__inner {
+#wrapper.dark .site-footer {
   border-top-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -646,7 +648,7 @@ footer .scroll-progressbar .move-top-button {
 @media all and (max-width: 768px) {
   .site-footer {
     margin-top: 24px;
-    padding: 0 4px;
+    padding: 0 16px;
   }
   .site-footer__inner {
     grid-template-columns: 1fr;
