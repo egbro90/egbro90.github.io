@@ -1,159 +1,164 @@
 <header>
-  <div class="inner">
-    <a href="/" class="logo-mark" aria-label="Lee Ji Hyeong">
-      <span class="logo-mark__frame">
-        <svg class="logo-mark__svg" viewBox="0 0 40 40" aria-hidden="true">
-          <rect class="logo-mark__line logo-mark__box" x="1" y="1" width="38" height="38" rx="11"></rect>
-          <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--left" d="M15 13 L8 20 L15 27"></path>
-          <path class="logo-mark__line logo-mark__slash" d="M23 11 L17 29"></path>
-          <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--right" d="M25 13 L32 20 L25 27"></path>
-        </svg>
-      </span>
-      <span class="logo-mark__text">
-        <span class="logo-mark__name">Lee Ji Hyeong</span>
-        <span class="logo-mark__role">Portfolio</span>
-      </span>
-    </a>
+    <div class="inner">
+        <a href="/" class="logo-mark" aria-label="Lee Ji Hyeong">
+            <span class="logo-mark__frame">
+                <svg class="logo-mark__svg" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect class="logo-mark__line logo-mark__box" x="1" y="1" width="38" height="38" rx="11"></rect>
+                    <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--left" d="M15 13 L8 20 L15 27"></path>
+                    <path class="logo-mark__line logo-mark__slash" d="M23 11 L17 29"></path>
+                    <path class="logo-mark__line logo-mark__bracket logo-mark__bracket--right" d="M25 13 L32 20 L25 27"></path>
+                </svg>
+            </span>
+            <span class="logo-mark__text">
+                <span class="logo-mark__name">Lee Ji Hyeong</span>
+                <span class="logo-mark__role">Portfolio</span>
+            </span>
+        </a>
 
-    <div class="header-actions">
-      <div class="search-button">
-        <button type="button" aria-label="검색">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-      </div>
-      <div class="theme" id="toggleTheme">
-        <button type="button" aria-label="테마 변경">
-          <i class="fa-solid fa-sun"></i>
-          <i class="fa-solid fa-moon"></i>
-        </button>
-      </div>
+        <div class="header-actions">
+            <div class="search-button">
+                <button type="button" aria-label="검색">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="theme" id="toggleTheme">
+                <button type="button" aria-label="테마 변경">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
     </div>
-  </div>
 </header>
 <script>
-  // 로고 타이핑 모션: </> 가 그려진 뒤 이름을 한 글자씩 입력 → 유지 → 로고가 지워지기 전에 삭제
-  // 로고 선 애니메이션(6초 반복)의 마지막 획(오른쪽 괄호) 주기에 맞춰 매번 다시 시작
-  // 모바일(768px 이하)은 로고를 한 번 그리고 이름도 한 번 입력한 뒤 계속 표시
-  (function () {
-    const nameEl = document.querySelector('.logo-mark__name');
-    const lastStroke = document.querySelector('.logo-mark__bracket--right');
-    if (!nameEl || !lastStroke) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // 로고 타이핑 모션: </> 가 그려진 뒤 이름을 한 글자씩 입력 → 유지 → 로고가 지워지기 전에 삭제
+    // 로고 선 애니메이션(6초 반복)의 마지막 획(오른쪽 괄호) 주기에 맞춰 매번 다시 시작
+    // 모바일(768px 이하)은 로고를 한 번 그리고 이름도 한 번 입력한 뒤 계속 표시
+    (function () {
+        const nameEl = document.querySelector('.logo-mark__name');
+        const lastStroke = document.querySelector('.logo-mark__bracket--right');
+        if (!nameEl || !lastStroke) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const fullText = nameEl.textContent.trim();
-    const TYPE_DELAY = 500;   // 오른쪽 괄호가 그려지기 시작한 뒤 타이핑 시작까지
-    const TYPE_SPEED = 110;   // 한 글자 입력 간격
-    const DELETE_AT = 3700;   // 주기 시작 기준 삭제 시작 시점 (로고가 지워지기 직전)
-    const DELETE_SPEED = 50;  // 한 글자 삭제 간격
-    let timers = [];
+        const fullText = nameEl.textContent.trim();
+        const TYPE_DELAY = 500;   // 오른쪽 괄호가 그려지기 시작한 뒤 타이핑 시작까지
+        const TYPE_SPEED = 110;   // 한 글자 입력 간격
+        const DELETE_AT = 3700;   // 주기 시작 기준 삭제 시작 시점 (로고가 지워지기 직전)
+        const DELETE_SPEED = 50;  // 한 글자 삭제 간격
+        let timers = [];
 
-    function clearTimers() {
-      timers.forEach(clearTimeout);
-      timers = [];
-    }
+        function clearTimers() {
+            timers.forEach(clearTimeout);
+            timers = [];
+        }
 
-    const mobileQuery = window.matchMedia('(max-width: 768px)');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
 
-    function runCycle() {
-      clearTimers();
-      nameEl.classList.add('is-typing');
-      nameEl.textContent = '';
+        function runCycle() {
+            clearTimers();
+            nameEl.classList.add('is-typing');
+            nameEl.textContent = '';
 
-      for (let i = 1; i <= fullText.length; i++) {
-        timers.push(setTimeout(function () {
-          nameEl.textContent = fullText.slice(0, i);
-        }, TYPE_DELAY + i * TYPE_SPEED));
-      }
+            for (let i = 1; i <= fullText.length; i++) {
+                timers.push(setTimeout(function () {
+                    nameEl.textContent = fullText.slice(0, i);
+                }, TYPE_DELAY + i * TYPE_SPEED));
+            }
 
-      // 모바일: 한 번만 입력하고 이름을 계속 표시 (커서도 입력이 끝나면 숨김)
-      if (mobileQuery.matches) {
-        timers.push(setTimeout(function () {
-          nameEl.classList.remove('is-typing');
-        }, TYPE_DELAY + fullText.length * TYPE_SPEED + 1200));
-        return;
-      }
+            // 모바일: 한 번만 입력하고 이름을 계속 표시 (커서도 입력이 끝나면 숨김)
+            if (mobileQuery.matches) {
+                timers.push(setTimeout(function () {
+                    nameEl.classList.remove('is-typing');
+                }, TYPE_DELAY + fullText.length * TYPE_SPEED + 1200));
+                return;
+            }
 
-      for (let i = 1; i <= fullText.length; i++) {
-        timers.push(setTimeout(function () {
-          nameEl.textContent = fullText.slice(0, fullText.length - i);
-        }, DELETE_AT + i * DELETE_SPEED));
-      }
-    }
+            for (let i = 1; i <= fullText.length; i++) {
+                timers.push(setTimeout(function () {
+                    nameEl.textContent = fullText.slice(0, fullText.length - i);
+                }, DELETE_AT + i * DELETE_SPEED));
+            }
+        }
 
-    lastStroke.addEventListener('animationstart', runCycle);
-    lastStroke.addEventListener('animationiteration', runCycle);
-  })();
+        lastStroke.addEventListener('animationstart', runCycle);
+        lastStroke.addEventListener('animationiteration', runCycle);
+    })();
 
-  document.getElementById("toggleTheme").addEventListener("click", () => {
+    // 다크 모드 전환: 버튼을 누르면 #wrapper에 dark 클래스를 켜고 끄고, 선택을 브라우저에 저장
     const wrapper = document.getElementById("wrapper");
 
-    if (wrapper.classList.contains("dark")) {
-        wrapper.classList.remove("dark");
-        localStorage.setItem("darkTheme", "false");
-    } else {
-        wrapper.classList.add("dark");
-        localStorage.setItem("darkTheme", "true");
-    }
-  });
+    document.getElementById("toggleTheme").addEventListener("click", () => {
+        if (wrapper.classList.contains("dark")) {
+            wrapper.classList.remove("dark");
+            localStorage.setItem("darkTheme", "false");
+        } else {
+            wrapper.classList.add("dark");
+            localStorage.setItem("darkTheme", "true");
+        }
+    });
 
-  const storedTheme = localStorage.getItem("darkTheme");
-  if (storedTheme !== null) {
-      if (storedTheme === "true") {
+    // 처음 들어왔을 때: 저장된 선택이 있으면 그대로, 없으면 기기의 다크 모드 설정을 따름
+    const storedTheme = localStorage.getItem("darkTheme");
+    if (storedTheme !== null) {
+        if (storedTheme === "true") {
+            wrapper.classList.add("dark");
+        }
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
         wrapper.classList.add("dark");
-      }
-  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      wrapper.classList.add("dark");
-  }
+    }
 </script>
 
+<!-- 검색 레이어 (검색 버튼을 누르면 아래에서 올라옴) -->
 <div class="search-area">
-  <div class="close-button">
-    <i class="fa-solid fa-xmark"></i>
-  </div>
-  <div class="inner">
-    <div class="search-box">
-      <input id="search-input"
-        type="text"
-        spellcheck="false"
-        placeholder="검색어를 입력하세요."
-      >
-      <i class="fa-solid fa-magnifying-glass"></i>
+    <div class="close-button">
+        <i class="fa-solid fa-xmark"></i>
     </div>
-    <ul id="search-results"></ul>
-  </div>
+    <div class="inner">
+        <div class="search-box">
+            <input id="search-input"
+                type="text"
+                spellcheck="false"
+                placeholder="검색어를 입력하세요."
+            >
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <ul id="search-results"></ul>
+    </div>
 </div>
 <script>
-  document.querySelector('.search-button').addEventListener('click', function(){
-    $('.search-area').animate({top: "0"}, 1000, 'easeOutBounce');
-  });
+    // 검색 레이어 열기·닫기 (jQuery easing 모션)
+    document.querySelector('.search-button').addEventListener('click', function () {
+        $('.search-area').animate({ top: "0" }, 1000, 'easeOutBounce');
+    });
 
-  document.querySelector('.close-button').addEventListener('click', function(){
-    $('.search-area').animate({top: "105%"}, 1000, 'easeInOutBack');
-  });
+    document.querySelector('.close-button').addEventListener('click', function () {
+        $('.search-area').animate({ top: "105%" }, 1000, 'easeInOutBack');
+    });
 
-  window.simpleJekyllSearch = new SimpleJekyllSearch({
-    searchInput: document.getElementById('search-input'),
-    resultsContainer: document.getElementById('search-results'),
-    json: '{{ site.baseurl }}/assets/json/search.json',
-    searchResultTemplate: `
-      <li class="result-list">
-        <dl>
-          <dt>
-            <a href="{url}">{title}</a>
-          </dt>
-          <dd>
-            {tags}
-          </dd>
-        </dl>
-      </li>
-    `,
-    noResultsText: `
-      <li class="no-result">No results found</li>
-    `,
-    limit: 300,
-  });
+    // 포트폴리오 제목·태그 검색 (assets/json/search.json 기준)
+    window.simpleJekyllSearch = new SimpleJekyllSearch({
+        searchInput: document.getElementById('search-input'),
+        resultsContainer: document.getElementById('search-results'),
+        json: '{{ site.baseurl }}/assets/json/search.json',
+        searchResultTemplate: `
+            <li class="result-list">
+                <dl>
+                    <dt>
+                        <a href="{url}">{title}</a>
+                    </dt>
+                    <dd>
+                        {tags}
+                    </dd>
+                </dl>
+            </li>
+        `,
+        noResultsText: `
+            <li class="no-result">No results found</li>
+        `,
+        limit: 300,
+    });
 
-  window.onload = function() {
-    window.simpleJekyllSearch.search(document.getElementById('search-input').value);
-  };
+    window.onload = function () {
+        window.simpleJekyllSearch.search(document.getElementById('search-input').value);
+    };
 </script>

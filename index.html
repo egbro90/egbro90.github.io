@@ -109,11 +109,13 @@ home: true
         </div>
     </div>
 
+    <!-- 경력 3D 회전 캐러셀 (GSAP ScrollTrigger) -->
     <script>
         gsap.registerPlugin(ScrollTrigger);
         // 모바일 주소창이 나타나고 사라질 때(높이만 변함) 전체 재계산을 하지 않아 스크롤이 튀지 않게 함
         ScrollTrigger.config({ ignoreMobileResize: true });
 
+        // 회사 이름(li)들을 원통 둘레에 같은 각도로 세워 배치 (3D 회전 캐러셀)
         function arrangeElements(list, total, baseRadius) {
             const angleStep = 360 / total;
 
@@ -130,24 +132,29 @@ home: true
             }
         }
 
+        // 두 각도 사이의 가장 짧은 차이 (0~180도)
         function angleDiff(a, b) {
             let diff = Math.abs(a - b) % 360;
             return diff > 180 ? 360 - diff : diff;
         }
 
+        // 캐러셀을 첫 번째 회사(현재 재직 중)로 되돌림
         function resetToFirstItem() {
             gsap.set(".center", { rotationX: 0 });
             updateActiveItem(0);
         }
 
+        // 고정(pin)이 풀릴 때 남은 스타일 정리
         function releaseAboutSection() {
             gsap.set(".sect3", { clearProps: "borderRadius" });
         }
 
+        // 회전 각도를 0~360 사이 값으로 맞춤
         function normalizeRotation(value) {
             return ((value % 360) + 360) % 360;
         }
 
+        // 스크롤 진행 상태에 맞춰 강조할 회사를 다시 계산
         function syncCarouselState(scrollTrigger) {
             const st = scrollTrigger || (tl1 && tl1.scrollTrigger);
             if (!st) return;
@@ -163,6 +170,7 @@ home: true
             updateActiveItem(st.progress * 360);
         }
 
+        // 정면에 가장 가까운 회사를 강조하고, 뒤로 갈수록 흐리고 투명하게 처리
         function updateActiveItem(rotateXValue) {
             const items = Array.from(ul.children);
             const total = items.length;
@@ -216,12 +224,13 @@ home: true
             return degrees * (Math.PI / 180);
         }
 
+        // 숨겨 둔 경력 목록(.home-clients__hidden-list)을 읽어 캐러셀용 ul/li를 만듦
         let hiddenList = Array.from(document.querySelectorAll(".home-clients__hidden-list .home-clients__label"));
 
         let ul = document.createElement("ul");
         ul.id = "result";
         ul.className = "center";
-        ul.style = "translate: none;rotate: none;scale: none;transform: translate3d(0px, 0px, 0px) rotateX(0deg);transform-origin: 50% 50%;"
+        ul.style = "translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) rotateX(0deg); transform-origin: 50% 50%;";
 
         function setInitialFocus() {
             resetToFirstItem();
@@ -233,7 +242,7 @@ home: true
         centerBox.appendChild(ul);
 
         hiddenList.forEach((div, i) => {
-            var indexPlus1 = i + 1
+            var indexPlus1 = i + 1;
 
             let li = document.createElement("li");
             li.classList.add("home-clients__item", "home-clients__label", "ttu", "list" + indexPlus1);
@@ -243,6 +252,7 @@ home: true
             ul.appendChild(li);
         });
 
+        // 화면 폭에 따른 캐러셀 반지름 (모바일은 CSS의 캐러셀 칸 높이와 맞춰 둠)
         function getCarouselRadius() {
             const width = window.innerWidth;
             if (width <= 480) return 78;
@@ -251,6 +261,7 @@ home: true
             return 340;
         }
 
+        // 반지름을 다시 계산해 회사 이름 위치를 재배치
         function onWindowResize() {
             const baseRadius = getCarouselRadius();
             const total = hiddenList.length;
@@ -259,12 +270,15 @@ home: true
             syncCarouselState();
         }
 
+        // 이미지·폰트까지 다 불러온 뒤 위치 계산
         window.addEventListener('load', function () {
             onWindowResize();
             setInitialFocus();
             ScrollTrigger.refresh();
             syncCarouselState();
         });
+
+        // 화면 폭이 바뀌면 재배치 (모바일 주소창처럼 높이만 바뀌면 무시)
         let lastCarouselWidth = window.innerWidth;
         window.addEventListener('resize', function () {
             if (window.innerWidth === lastCarouselWidth) return; // 높이만 바뀐 경우(주소창) 무시
@@ -274,12 +288,14 @@ home: true
             syncCarouselState();
         });
 
+        // 로고를 눌러 맨 위로 갈 때 캐러셀도 처음 상태로
         document.querySelector('.logo-mark')?.addEventListener('click', function () {
             requestAnimationFrame(function () {
                 setTimeout(resetToFirstItem, 50);
             });
         });
 
+        // 경력 영역을 화면에 고정(pin)하고, 스크롤하는 동안 캐러셀을 한 바퀴(360도) 회전
         function createAboutScrollTimeline() {
             const sect3El = document.querySelector(".sect3");
 
@@ -326,6 +342,7 @@ home: true
             );
         }
 
+        // 모바일·PC 경계(768px)를 넘나들면 타임라인을 새로 만들어 위치를 다시 계산
         ScrollTrigger.matchMedia({
             "(max-width: 768px)": function () {
                 tl1 = createAboutScrollTimeline();
@@ -337,6 +354,7 @@ home: true
 
         setInitialFocus();
 
+        // ScrollTrigger가 위치를 다시 계산할 때마다 강조 상태도 맞춤
         ScrollTrigger.addEventListener("refresh", syncCarouselState);
     </script>
 </section>
@@ -382,6 +400,7 @@ home: true
     </div>
     {% endif %}
 
+    <!-- 포트폴리오 목록: Masonry 배치 + 무한 스크롤 + 등장 모션 + 로딩바 -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const grid = document.querySelector('#portfolio .grid');

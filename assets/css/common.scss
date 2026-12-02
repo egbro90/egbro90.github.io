@@ -10,6 +10,7 @@ $black: #000;
 $white: #fff;
 $gray: gray;
 
+// 기본 초기화 (여백·목록 점·밑줄 제거)
 * {
     list-style: none;
     padding: 0;
@@ -18,10 +19,12 @@ $gray: gray;
     box-sizing: border-box;
 }
 
+// 가로 스크롤 방지
 html {
     overflow-x: hidden;
 }
 
+// 전체 감싸는 영역 (상단 고정 헤더 높이만큼 위쪽 여백)
 #wrapper {
     min-height: 200vh;
     padding: 100px 20px 20px;
@@ -131,6 +134,7 @@ html {
     }
 }
 
+// 상단 고정 헤더: 로고(</> + 이름 타이핑), 검색·테마 버튼
 header {
     &.hide {
         .inner {
@@ -310,56 +314,7 @@ header {
     }
 }
 
-
-footer {
-    .scroll-progressbar {
-        cursor:pointer;
-        position: fixed;
-        width: 100px;
-        height: 100px;
-        right: 40px;
-        bottom: 40px;
-        border: 1px solid $black;
-        border-radius: 50%;
-        &::after {
-            display: block;
-            content: '';
-            padding: 8px;
-            width: calc(100% - 8px);
-            height: calc(100% - 8px);
-            border: 1px solid $black;
-            border-radius: 50%;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            box-sizing: border-box;
-        }
-        svg {
-            transform: rotate(-90deg);
-            circle {
-                stroke: $black;
-                stroke-width: 4px;
-                fill: transparent;
-                stroke-linecap: round;
-                stroke-dashoffset: 314;
-                transition: all 0.1s linear;
-            }
-        }
-        .move-top-button {
-            width:50px;
-            height:50px;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform:translate(-50%, -50%) rotate(-90deg);
-        }
-    }
-}
-
-
-
-// Home about section
+// 경력 영역 (#about) / 포트폴리오 영역 (#portfolio)
 #about {
     min-height: 0;
     padding-bottom: 0;
@@ -374,7 +329,6 @@ footer {
     background: inherit;
 }
 
-// Home section titles (경력, 포트폴리오)
 // 소개 · 핵심 기술 (경력 위)
 #intro {
     max-width: 1200px;
@@ -552,6 +506,7 @@ footer {
     }
 }
 
+// 소개 영역 등장 모션 (아래에서 위로)
 @keyframes intro-rise {
     from {
         opacity: 0;
@@ -563,6 +518,7 @@ footer {
     }
 }
 
+// 소개 영역 모바일
 @media all and (max-width: 768px) {
     #intro {
         padding: 36px 4px 20px;
@@ -588,6 +544,7 @@ footer {
     }
 }
 
+// 움직임 줄이기 설정 사용자는 모션 없이 바로 표시
 @media (prefers-reduced-motion: reduce) {
     #intro .intro__head > *,
     #intro .intro-card {
@@ -764,6 +721,7 @@ footer {
     border-top-color: #fff;
 }
 
+// 푸터 등장 모션
 @keyframes footer-rise {
     from {
         opacity: 0;
@@ -775,6 +733,7 @@ footer {
     }
 }
 
+// 푸터 모바일: 한 줄씩 가운데 정렬
 @media all and (max-width: 768px) {
     .site-footer {
         margin-top: 24px;
@@ -793,12 +752,14 @@ footer {
     }
 }
 
+// 로딩바 다크 모드
 #wrapper.dark .loader-line {
     background-color: rgba(24, 24, 24, 0.9);
     color: #fff;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
+// 로딩바 막대가 좌우로 오가는 모션
 @keyframes loader-line-move {
     from {
         transform: translateX(0);
@@ -814,6 +775,7 @@ footer {
     }
 }
 
+// 섹션 제목 (경력, 포트폴리오)
 #about > h2,
 #portfolio > h2 {
     text-align: center;
@@ -823,6 +785,7 @@ footer {
     padding-top: 100px;
 }
 
+// 경력 3D 회전 캐러셀 (WHAT · 회사 목록 · EXPERIENCE), 스크롤에 맞춰 GSAP으로 회전
 .sect3 {
     position: relative;
     height: 100vh;
@@ -991,18 +954,17 @@ footer {
     .text-area {
         padding-top: 20px;
         + p {
-            margin-top:20px;
+            margin-top: 20px;
             padding: 20px;
             img {
-                width:100%;
+                width: 100%;
             }
         }
     }
     .text-area + p {
-        
+
     }
 }
-
 
 // 검색영역
 .search-area {
@@ -1031,40 +993,40 @@ footer {
     .inner {
         width: 1200px;
         .search-box {
-            position:relative;
-            width:100%;
-            height:60px;
-            border-bottom:1px solid #000;
+            position: relative;
+            width: 100%;
+            height: 60px;
+            border-bottom: 1px solid #000;
             input {
                 box-sizing: border-box;
-                display:block;
-                width:100%;
-                height:100%;
-                border:0;
-                padding:0 0 0 14px;
-                font-size:16px;
+                display: block;
+                width: 100%;
+                height: 100%;
+                border: 0;
+                padding: 0 0 0 14px;
+                font-size: 16px;
                 outline: none !important;
                 font-family: $font-base;
-                &::-ms-clear, 
+                &::-ms-clear,
                 &::-ms-reveal,
                 &::-webkit-search-cancel-button,
                 &::-webkit-search-decoration,
                 &::-webkit-search-results-button,
-                &::-webkit-search-results-decoration{
+                &::-webkit-search-results-decoration {
                     display: none !important;
                     width: 0 !important;
                     height: 0 !important;
                 }
             }
             i {
-                position:absolute;
+                position: absolute;
                 right: 14px;
                 top: 22px;
             }
         }
         #search-results {
             height: calc(100vh - 200px);
-            padding:0 10px;
+            padding: 0 10px;
             overflow: auto;
             li {
                 padding-top: 12px;
@@ -1073,7 +1035,7 @@ footer {
                     font-size: 20px;
                     text-align: center;
                 }
-                &:first-of-type:after { 
+                &:first-of-type:after {
                     // display: block;
                     // content: '';
                     // position: absolute;
@@ -1104,7 +1066,6 @@ footer {
         }
     }
 }
-
 
 // 그리기(0~20%) → 유지 → 같은 방향으로 지우기(78~92%) → 잠깐 비움
 @keyframes logo-draw {
@@ -1139,6 +1100,7 @@ footer {
     }
 }
 
+// 타이핑 커서 깜빡임 (로고 이름, 로딩바 글자)
 @keyframes logo-caret {
     0%, 50% {
         opacity: 1;
@@ -1148,6 +1110,7 @@ footer {
     }
 }
 
+// 움직임 줄이기 설정 사용자는 로고를 그린 상태로 고정
 @media (prefers-reduced-motion: reduce) {
     header .inner .logo-mark__line {
         animation: none;
@@ -1155,7 +1118,9 @@ footer {
     }
 }
 
+// ===== 반응형 =====
 
+// 1260px 이하: 헤더 여백 축소, 포트폴리오 2열
 @media all and (max-width: 1260px) {
     header .inner {
         padding: 0 20px;
@@ -1170,6 +1135,7 @@ footer {
     }
 }
 
+// 1024px 이하 (태블릿)
 @media all and (max-width: 1024px) {
     #wrapper {
         padding: 76px 16px 16px;
@@ -1182,15 +1148,9 @@ footer {
     .sect3 .sect_wrap .center_box {
         perspective: 800px;
     }
-
-    footer .scroll-progressbar {
-        width: 80px;
-        height: 80px;
-        right: 24px;
-        bottom: 24px;
-    }
 }
 
+// 768px 이하 (모바일): 경력 캐러셀 세로 배치, 헤더 축소, 포트폴리오 2열
 @media all and (max-width: 768px) {
     #portfolio {
         margin-top: 0;
@@ -1352,24 +1312,14 @@ footer {
     }
 }
 
+// 640px 이하: 바깥 여백 축소
 @media all and (max-width: 640px) {
     #wrapper {
         padding: 68px 12px 12px;
     }
-
-    footer .scroll-progressbar {
-        width: 64px;
-        height: 64px;
-        right: 16px;
-        bottom: 16px;
-
-        .move-top-button {
-            width: 36px;
-            height: 36px;
-        }
-    }
 }
 
+// 480px 이하 (작은 휴대폰)
 @media all and (max-width: 480px) {
     header .inner {
         padding: 0 12px;
