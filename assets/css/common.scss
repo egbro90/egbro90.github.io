@@ -956,13 +956,15 @@ header {
         + p {
             margin-top: 20px;
             padding: 20px;
+            // 이미지를 원래 크기보다 크게 늘리지 않음 (작은 캡처가 흐려지지 않게), 가운데 정렬
             img {
-                width: 100%;
+                display: block;
+                width: auto;
+                max-width: 100%;
+                height: auto;
+                margin: 0 auto;
             }
         }
-    }
-    .post-summary + p {
-
     }
 }
 

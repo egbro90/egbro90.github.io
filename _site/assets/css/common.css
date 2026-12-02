@@ -820,8 +820,13 @@ header .inner .header-actions .theme-toggle .fa-sun {
   padding: 20px;
 }
 .post-detail .post-summary + p img {
-  width: 100%;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
 }
+
 .search-area {
   display: flex;
   position: fixed;
