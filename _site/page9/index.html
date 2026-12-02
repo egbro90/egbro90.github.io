@@ -607,11 +607,14 @@
         </ul>
     </div>
 
+    <!-- 포트폴리오 영역을 스크롤하는 동안 화면 중앙에 떠 있는 로딩바 (아래 스크립트에서 표시) -->
+    <div class="loader-line" id="portfolio-loader" role="status" aria-label="포트폴리오를 불러오는 중" aria-hidden="true">
+        <span class="loader-line__track"><span class="loader-line__bar"></span></span>
+        <span class="loader-line__text">Loading</span>
+    </div>
+
     <div class="page-load-status">
-        <div class="loader-line infinite-scroll-request" role="status" aria-label="포트폴리오를 불러오는 중">
-            <span class="loader-line__track"><span class="loader-line__bar"></span></span>
-            <span class="loader-line__text">Loading</span>
-        </div>
+        <span class="infinite-scroll-request"></span>
         <p class="infinite-scroll-last">마지막 페이지입니다.</p>
         <p class="infinite-scroll-error">더 이상 불러올 수 없습니다.</p>
     </div>
@@ -767,11 +770,43 @@
                         };
                     }
 
+                    infScroll.on('request', function () { isRequesting = true; updateLoader(); });
+                    infScroll.on('append', function () { isRequesting = false; updateLoader(); });
+                    infScroll.on('error', function () { isRequesting = false; updateLoader(); });
+
                     infScroll.on('last', function () {
                         allLoaded = true;
+                        isRequesting = false;
+                        updateLoader();
                         if (siteFooter) siteFooter.classList.remove('is-waiting');
                     });
                 }
+
+                // 로딩바: 아직 불러올 목록이 남아 있을 때, 포트폴리오 영역을 스크롤하는 동안(또는 불러오는 중) 화면 중앙에 표시
+                const loader = document.getElementById('portfolio-loader');
+                const portfolioSection = document.getElementById('portfolio');
+                let isRequesting = false;
+                let isScrolling = false;
+                let scrollStopTimer;
+
+                function updateLoader() {
+                    if (!loader) return;
+                    const rect = portfolioSection.getBoundingClientRect();
+                    const inPortfolio = rect.top < window.innerHeight * 0.5 && rect.bottom > window.innerHeight * 0.5;
+                    const show = !allLoaded && inPortfolio && (isScrolling || isRequesting);
+                    loader.classList.toggle('is-visible', show);
+                    loader.setAttribute('aria-hidden', show ? 'false' : 'true');
+                }
+
+                window.addEventListener('scroll', function () {
+                    isScrolling = true;
+                    updateLoader();
+                    clearTimeout(scrollStopTimer);
+                    scrollStopTimer = setTimeout(function () {
+                        isScrolling = false;
+                        updateLoader();
+                    }, 700);
+                }, { passive: true });
 
                 createInfScroll();
 
